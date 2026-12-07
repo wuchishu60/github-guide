@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:04.216
+You've built a web page with HTML and CSS
+
+00:00:04.236 --> 00:00:07.297
+but right now it only lives on your own computer.
+
+00:00:07.317 --> 00:00:10.153
+Even if you send the file path to a classmate
+
+00:00:10.173 --> 00:00:13.926
+their computer can't find the file, so it won't open.
+
+00:00:13.946 --> 00:00:17.232
+GitHub is a place on the internet to store projects.
+
+00:00:17.252 --> 00:00:19.718
+Each project gets a repository.
+
+00:00:19.738 --> 00:00:24.742
+Think of it as a folder in the cloud that holds every file of your website.
+
+00:00:24.762 --> 00:00:27.795
+Each time you save your changes to the repository
+
+00:00:27.815 --> 00:00:29.350
+that's called a commit.
+
+00:00:29.370 --> 00:00:32.666
+Every commit keeps a record of what changed and when.
+
+00:00:32.686 --> 00:00:34.060
+If something breaks
+
+00:00:34.080 --> 00:00:37.229
+you can go back and look at an older version.
+
+00:00:37.249 --> 00:00:40.968
+GitHub also has a free feature called GitHub Pages.
+
+00:00:40.988 --> 00:00:45.271
+It turns the web page in your repository into a real web address.
+
+00:00:45.291 --> 00:00:46.903
+Share the link with anyone
+
+00:00:46.923 --> 00:00:50.282
+and they can open it on a phone or a computer.
+
+00:00:50.302 --> 00:00:52.097
+Remember these three words:
+
+00:00:52.117 --> 00:00:55.508
+repository, commit, and GitHub Pages.
+
+00:00:55.528 --> 00:00:56.955
+In the next unit
+
+00:00:56.975 --> 00:00:58.389
+we'll sign up for an account
+
+00:00:58.409 --> 00:01:00.910
+and create your first repository.

@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:02.087
+Your site is live.
+
+00:00:02.107 --> 00:00:03.824
+But what if you want to change it?
+
+00:00:03.844 --> 00:00:06.547
+And when something goes wrong, where do you look?
+
+00:00:06.567 --> 00:00:08.834
+This unit covers both.
+
+00:00:08.854 --> 00:00:12.692
+Edit the file on your computer, then upload it the same way.
+
+00:00:12.712 --> 00:00:16.363
+A file with the same name replaces the old version.
+
+00:00:16.383 --> 00:00:18.784
+Add a short message and commit.
+
+00:00:18.804 --> 00:00:20.139
+For small fixes
+
+00:00:20.159 --> 00:00:22.311
+you can also open the file on GitHub
+
+00:00:22.331 --> 00:00:25.558
+and click the pencil icon to edit it there.
+
+00:00:25.578 --> 00:00:28.597
+Every commit republishes your site automatically
+
+00:00:28.617 --> 00:00:30.666
+with no extra settings.
+
+00:00:30.686 --> 00:00:33.692
+Wait a minute or two, then open your link.
+
+00:00:33.712 --> 00:00:35.771
+If you still see the old version
+
+00:00:35.791 --> 00:00:39.676
+press the shortcut on screen to force a refresh.
+
+00:00:39.696 --> 00:00:43.229
+If you open your link and see a 404 error
+
+00:00:43.249 --> 00:00:45.889
+GitHub Pages can't find your home page.
+
+00:00:45.909 --> 00:00:50.442
+The three most common causes are: there's no index.html
+
+00:00:50.462 --> 00:00:52.784
+the name has the wrong capital letters
+
+00:00:52.804 --> 00:00:55.837
+or the home page is inside a subfolder.
+
+00:00:55.857 --> 00:00:59.611
+Rename it in lowercase, and move it to the top level.
+
+00:00:59.631 --> 00:01:02.939
+If an image shows on your computer but breaks online
+
+00:01:02.959 --> 00:01:04.482
+it's usually the path.
+
+00:01:04.502 --> 00:01:07.508
+Don't use a path that starts with your C drive.
+
+00:01:07.528 --> 00:01:10.455
+Web servers also care about capital letters:
+
+00:01:10.475 --> 00:01:15.495
+Photo.JPG and photo.jpg are different files.
+
+00:01:15.515 --> 00:01:18.179
+Make the path match the file name exactly
+
+00:01:18.199 --> 00:01:20.453
+and the image appears.
+
+00:01:20.473 --> 00:01:22.758
+Every commit stays in your history.
+
+00:01:22.778 --> 00:01:24.021
+Open the list of commits
+
+00:01:24.041 --> 00:01:26.758
+to see each version's message and time
+
+00:01:26.778 --> 00:01:29.942
+and browse the files from any older version.
+
+00:01:29.962 --> 00:01:32.771
+If you break something, just change it back.
+
+00:01:32.791 --> 00:01:36.337
+Congratulations on finishing all five units!
+
+00:01:36.357 --> 00:01:38.437
+Now share your link with everyone.

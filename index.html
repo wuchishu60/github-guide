@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GitHub 新手教學</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* 版面：和教學動畫同一套視覺。頂部是五個單元的路線圖；每個單元是「影片＋逐步操作」兩欄；
+   第 4 單元（發布）加重呈現，後面接網址產生器、上傳前檢查清單與問題排除。 */
+:root {
+  --paper: #F6F3EC; --sheet: #FFFFFF; --ink: #1B2A4A; --ink-2: #566074; --ink-3: #8A909B;
+  --rule: #DDD7CB; --rule-2: #EAE5DA; --code: #EFEBE2;
+  --navy: #1B2A4A; --gold: #9C7230; --gold-bg: #F5ECDB; --teal: #2F7D6E; --teal-bg: #E3F0EC; --red: #B54A3C; --red-bg: #F6E6E3; --blue: #3A6EA5;
+  --on-accent: #FFFFFF;
+  --sans: "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, "Noto Sans Mono CJK TC", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #141A24; --sheet: #1C2431; --ink: #E7E9EE; --ink-2: #AEB6C3; --ink-3: #7E8796; --rule: #303A4A; --rule-2: #252E3C; --code: #10151D;
+  --navy: #8FB0DD; --gold: #E0B26A; --gold-bg: #3A3020; --teal: #6CC1AA; --teal-bg: #18332D; --red: #E58A7D; --red-bg: #3B2422; --blue: #8FB6E6; --on-accent: #141A24; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #141A24; --sheet: #1C2431; --ink: #E7E9EE; --ink-2: #AEB6C3; --ink-3: #7E8796; --rule: #303A4A; --rule-2: #252E3C; --code: #10151D;
+  --navy: #8FB0DD; --gold: #E0B26A; --gold-bg: #3A3020; --teal: #6CC1AA; --teal-bg: #18332D; --red: #E58A7D; --red-bg: #3B2422; --blue: #8FB6E6; --on-accent: #141A24; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 66px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.8; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sheet); }
+a { color: var(--blue); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; line-height: 1.3; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 12px; }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+code { background: var(--code); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+kbd { font-family: var(--mono); font-size: .85em; border: 1px solid var(--rule); border-bottom-width: 3px; border-radius: 5px; padding: 0 6px; background: var(--sheet); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.muted { color: var(--ink-2); }
+.small { font-size: 14px; }
+
+/* 頂列 */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--sheet); border-bottom: 1px solid var(--rule); }
+.bar .wrap { display: flex; align-items: center; gap: 14px; height: 56px; }
+.bar .name { font-weight: 900; font-size: 19px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.bar nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+.bar nav::-webkit-scrollbar { display: none; }
+.bar nav a:first-child { margin-left: auto; }
+.bar nav a { white-space: nowrap; text-decoration: none; color: var(--ink-2); font-size: 14px; padding: 4px 10px; border-radius: 6px; }
+.bar nav a:hover { background: var(--rule-2); color: var(--ink); }
+.bar nav a.on { background: var(--gold-bg); color: var(--gold); font-weight: 700; }
+
+/* 開場 */
+.hero { padding-block: 44px 24px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 960px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
+.hero .badge { display: inline-block; background: var(--gold); color: var(--on-accent); font-weight: 700; font-size: 14px; padding: 3px 14px; border-radius: 99px; }
+.hero h1 { font-weight: 900; font-size: clamp(36px, 5.4vw, 58px); margin-top: 14px; letter-spacing: .01em; }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero .lede { font-size: 18px; margin-top: 16px; color: var(--ink); max-width: 34rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.facts span { font-size: 14px; border: 1px solid var(--rule); background: var(--sheet); border-radius: 99px; padding: 3px 12px; color: var(--ink-2); }
+.hero-video { min-width: 0; }
+
+/* 影片 */
+.player { background: #0F1520; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 34px rgba(27,42,74,.16); aspect-ratio: 16 / 9; max-width: 100%; }
+.player video { width: 100%; height: 100%; display: block; background: #F6F3EC; }
+.vmeta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; font-size: 13px; color: var(--ink-3); margin-top: 8px; }
+.vmeta a { color: var(--ink-2); }
+.subline { margin-top: 8px; min-height: 3.3em; background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.subtog { font-size: 13px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink-2); border-radius: 6px; padding: 1px 10px; }
+.subtog:hover { color: var(--ink); }
+
+/* 路線圖 */
+.route { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
+.route::before { content: ""; position: absolute; left: 10%; right: 10%; top: 26px; height: 4px; background: var(--rule); border-radius: 2px; }
+.route li { text-align: center; position: relative; }
+.route a { text-decoration: none; color: var(--ink); display: grid; justify-items: center; gap: 6px; padding: 0 4px; }
+.route .dot { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 22px; background: var(--sheet); border: 3px solid var(--rule); color: var(--ink-3); position: relative; z-index: 1; transition: transform .15s; }
+.route a:hover .dot { transform: scale(1.06); border-color: var(--gold); color: var(--gold); }
+.route .key .dot { background: var(--gold); border-color: var(--gold); color: var(--on-accent); }
+.route .lbl { font-size: 14px; font-weight: 500; line-height: 1.4; }
+.route .key .lbl::after { content: "重點"; display: block; font-size: 12px; color: var(--gold); font-weight: 700; }
+
+/* 單元 */
+section.unit { padding-block: 56px 8px; border-top: 1px solid var(--rule); }
+.uhead { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.uhead .no { font-weight: 900; font-size: 15px; color: var(--on-accent); background: var(--navy); border-radius: 99px; padding: 2px 14px; }
+.unit.key .uhead .no { background: var(--gold); }
+.uhead h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 900; }
+.unit > .wrap > .intro { color: var(--ink-2); max-width: 46rem; margin-bottom: 22px; }
+.ugrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+@media (min-width: 980px) { .ugrid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } .ugrid .vcol { position: sticky; top: 76px; align-self: start; } }
+.ugrid > * { min-width: 0; }
+.keynote { background: var(--gold-bg); border-radius: 10px; padding: 12px 16px; margin-top: 14px; font-size: 15px; }
+.keynote b { color: var(--gold); }
+
+ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--rule-2); margin: 0; }
+ol.steps > li:first-child { border-top: 0; padding-top: 0; }
+ol.steps > li::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--on-accent); font-weight: 900; display: grid; place-items: center; font-size: 16px; margin-top: 2px; }
+ol.steps > li > div { min-width: 0; }
+ol.steps h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+ol.steps p { margin-bottom: 6px; }
+.ui { font-weight: 700; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 0 7px; white-space: nowrap; font-size: .92em; }
+.ui.green { background: var(--teal); color: var(--on-accent); border-color: var(--teal); }
+.warn, .tip { border-radius: 8px; padding: 9px 14px; margin: 8px 0 4px; font-size: 15px; }
+.warn { background: var(--red-bg); }
+.warn b { color: var(--red); }
+.tip { background: var(--teal-bg); }
+.tip b { color: var(--teal); }
+
+/* 工具卡 */
+section.tools { padding-block: 56px 8px; border-top: 1px solid var(--rule); }
+.tools h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 900; margin-bottom: 8px; }
+.tgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 20px; }
+@media (min-width: 920px) { .tgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+.card h3 { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+.card .sub { color: var(--ink-2); font-size: 14px; margin-bottom: 14px; }
+label.f { display: grid; gap: 4px; font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+input[type=text] { font: inherit; font-family: var(--mono); font-size: 15px; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); width: 100%; min-width: 0; }
+.urlout { background: var(--code); border-radius: 10px; padding: 12px 14px; font-family: var(--mono); font-size: 15px; overflow-wrap: anywhere; line-height: 1.6; }
+.urlout .u { color: var(--gold); font-weight: 700; }
+.urlout .r { color: var(--teal); font-weight: 700; }
+.msgs { list-style: none; padding: 0; margin: 10px 0 0; font-size: 14px; }
+.msgs li { padding: 4px 0 4px 24px; position: relative; }
+.msgs li::before { position: absolute; left: 0; font-weight: 900; }
+.msgs li.bad::before { content: "✕"; color: var(--red); }
+.msgs li.ok::before { content: "✓"; color: var(--teal); }
+.msgs li.info::before { content: "i"; color: var(--blue); font-family: var(--mono); }
+button { font: inherit; cursor: pointer; }
+.btn { font-size: 14px; font-weight: 700; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); border-radius: 8px; padding: 5px 12px; }
+.btn:hover { border-color: var(--ink-3); }
+.btn.done { color: var(--teal); border-color: var(--teal); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+
+.checklist { list-style: none; padding: 0; margin: 0; }
+.checklist li { border-top: 1px solid var(--rule-2); }
+.checklist li:first-child { border-top: 0; }
+.checklist label { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding: 9px 0; cursor: pointer; font-size: 15px; }
+.checklist input { width: 20px; height: 20px; margin-top: 4px; accent-color: var(--teal); }
+.checklist small { display: block; color: var(--ink-2); font-size: 13px; }
+.progress { height: 8px; background: var(--rule-2); border-radius: 4px; overflow: hidden; margin: 4px 0 12px; }
+.progress i { display: block; height: 100%; background: var(--teal); width: 0; transition: width .2s; }
+.ready { font-weight: 700; font-size: 15px; }
+
+.symptoms { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.symptoms button { font-size: 14px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 99px; padding: 5px 14px; }
+.symptoms button[aria-pressed="true"] { background: var(--navy); color: var(--on-accent); border-color: var(--navy); }
+.fix h4 { font-size: 17px; margin: 4px 0 8px; }
+.fix ol { margin: 0; padding-left: 1.3em; }
+.fix li { margin-bottom: 6px; }
+
+details.faq { border-top: 1px solid var(--rule); }
+details.faq:last-of-type { border-bottom: 1px solid var(--rule); }
+details.faq summary { cursor: pointer; padding: 12px 0; font-weight: 700; }
+details.faq > div { padding: 0 0 14px 18px; color: var(--ink-2); }
+.prose { max-width: 46rem; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule-2); vertical-align: top; }
+th { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+footer { border-top: 1px solid var(--rule); margin-top: 56px; padding-block: 22px 44px; font-size: 14px; color: var(--ink-2); }
+footer ul { padding-left: 1.2em; margin: 6px 0 0; }
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 6px 14px; border-radius: 6px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
+.toast.on { opacity: 1; }
+</style>
+
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="name" href="#top">GitHub 新手教學</a>
+  <nav aria-label="單元">
+    <a href="#u1">1 認識</a><a href="#u2">2 建立</a><a href="#u3">3 上傳</a><a href="#u4">4 發布</a><a href="#u5">5 更新</a><a href="#tools">工具</a><a href="#faq">常見問題</a><a href="en/" lang="en">English</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <span class="badge">5 個單元 · 每單元約 1 分半到 2 分鐘的配音影片</span>
+      <h1>把你做的網頁，<br><em>放上網路</em>給大家看</h1>
+      <p class="lede">用 GitHub 免費的 GitHub Pages，把自己設計的網頁變成一個網址。全程只用瀏覽器操作，不用安裝任何軟體，也不用寫指令。</p>
+      <div class="facts"><span>免費</span><span>只用瀏覽器</span><span>適合沒寫過程式的同學</span></div>
+      <ol class="route" aria-label="五個單元">
+        <li><a href="#u1"><span class="dot">1</span><span class="lbl">認識 GitHub</span></a></li>
+        <li><a href="#u2"><span class="dot">2</span><span class="lbl">建立 repository</span></a></li>
+        <li><a href="#u3"><span class="dot">3</span><span class="lbl">上傳網頁檔案</span></a></li>
+        <li class="key"><a href="#u4"><span class="dot">4</span><span class="lbl">發布網頁</span></a></li>
+        <li><a href="#u5"><span class="dot">5</span><span class="lbl">更新與除錯</span></a></li>
+      </ol>
+    </div>
+    <div class="hero-video">
+      <div class="player"><video data-unit="4" controls preload="metadata" playsinline></video></div>
+      <div class="vmeta"><span>先看重點：單元 4「用 GitHub Pages 發布網頁」</span><a href="#u4">看文字步驟 →</a></div>
+    </div>
+  </div>
+
+  <!-- 單元 1 -->
+  <section class="unit" id="u1"><div class="wrap">
+    <div class="uhead"><span class="no">單元 1</span><h2>認識 GitHub</h2></div>
+    <p class="intro">開始操作前，先弄懂三個會一直看到的詞。</p>
+    <div class="ugrid">
+      <div class="vcol"><div class="player"><video data-unit="1" controls preload="metadata" playsinline></video></div><div class="vmeta" data-meta="1"></div></div>
+      <div>
+        <ol class="steps">
+          <li><div><h3>為什麼要放上網路</h3><p>網頁存在自己電腦裡時，網址是 <code>C:/Users/…/index.html</code> 這種本機路徑。傳給同學，他的電腦上找不到這個檔案，所以打不開。</p></div></li>
+          <li><div><h3>repository（儲存庫）</h3><p>GitHub 上放一個專案所有檔案的地方，可以想成一個放在雲端的資料夾。一個作品集網站，就是一個 repository。</p></div></li>
+          <li><div><h3>commit（提交）</h3><p>每次把修改存進 GitHub，就是一次 commit。它會記下改了什麼、什麼時候改的，就像一張張快照，改壞了也能回頭看。</p></div></li>
+          <li><div><h3>GitHub Pages</h3><p>GitHub 的免費網站服務。它會把 repository 裡的 HTML、CSS、圖片變成一個公開網址，任何人用手機或電腦都能打開。</p></div></li>
+        </ol>
+        <div class="tip"><b>GitHub 和 Git 不一樣：</b>Git 是記錄版本的工具，GitHub 是放 Git 專案的網站。這份教學只用 GitHub 網站，不需要先學 Git。</div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 單元 2 -->
+  <section class="unit" id="u2"><div class="wrap">
+    <div class="uhead"><span class="no">單元 2</span><h2>建立帳號與 repository</h2></div>
+    <p class="intro">註冊一個帳號，建立放作品集的 repository。</p>
+    <div class="ugrid">
+      <div class="vcol"><div class="player"><video data-unit="2" controls preload="metadata" playsinline></video></div><div class="vmeta" data-meta="2"></div></div>
+      <div>
+        <ol class="steps">
+          <li><div><h3>註冊帳號</h3><p>到 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>，填 Email、密碼和 Username，再到信箱收驗證碼完成註冊。</p>
+            <div class="warn"><b>帳號名稱會出現在網址裡。</b>用英文小寫、短一點、好記。之後改名，舊的網址就會失效。</div></div></li>
+          <li><div><h3>新增 repository</h3><p>登入後，按右上角的 <span class="ui">＋</span>，選 <span class="ui">New repository</span>。</p></div></li>
+          <li><div><h3>填名稱、選可見度</h3>
+            <p><span class="ui">Repository name</span> 填 <code>my-portfolio</code>。名稱用英文小寫，單字之間用 <code>-</code> 連接，不要有空格或中文。</p>
+            <p>可見度選 <span class="ui">Public</span>，並打開 <span class="ui">Add README</span>。</p>
+            <div class="warn"><b>一定要選 Public。</b>免費帳號的 GitHub Pages 只能用在公開的 repository；選 Private 會找不到發布選項。</div></div></li>
+          <li><div><h3>建立</h3><p>按綠色的 <span class="ui green">Create repository</span>。新頁面的網址會是 <code>github.com/你的帳號/my-portfolio</code>，這就是你的專案資料夾。</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 單元 3 -->
+  <section class="unit" id="u3"><div class="wrap">
+    <div class="uhead"><span class="no">單元 3</span><h2>上傳網頁檔案</h2></div>
+    <p class="intro">用拖曳的方式，把電腦上的網頁檔案放進 repository。</p>
+    <div class="ugrid">
+      <div class="vcol"><div class="player"><video data-unit="3" controls preload="metadata" playsinline></video></div><div class="vmeta" data-meta="3"></div></div>
+      <div>
+        <ol class="steps">
+          <li><div><h3>上傳前先檢查資料夾</h3>
+            <p>首頁檔名一定要是 <code>index.html</code>，全部小寫，而且放在資料夾的最外層。圖片要用相對路徑：</p>
+            <p><code>&lt;img src="images/photo.jpg"&gt;</code>　✓<br><code>&lt;img src="C:\Users\you\Desktop\photo.jpg"&gt;</code>　✕</p>
+            <p class="small muted">可以用下方的<a href="#tools">上傳前檢查清單</a>逐項確認。</p></div></li>
+          <li><div><h3>打開上傳頁</h3><p>在 repository 頁面，按檔案列表上方的 <span class="ui">Add file</span>，選 <span class="ui">Upload files</span>。</p></div></li>
+          <li><div><h3>拖曳檔案</h3><p>打開電腦上的作品集資料夾，按 <kbd>Ctrl</kbd>＋<kbd>A</kbd>（Mac 用 <kbd>⌘</kbd>＋<kbd>A</kbd>）全選裡面的檔案和資料夾，一起拖進上傳框。子資料夾（例如 images）會保留原本的結構。</p>
+            <div class="warn"><b>拖資料夾「裡面」的東西，不要拖整個資料夾。</b>整個 my-portfolio 拖進去，首頁會變成 <code>my-portfolio/index.html</code>，GitHub Pages 會找不到它。</div></div></li>
+          <li><div><h3>Commit changes</h3><p>拉到下方，寫一句說明，例如「上傳作品集網頁」，保持 <span class="ui">Commit directly to the main branch</span>，按 <span class="ui green">Commit changes</span>。回到檔案列表，應該看到 index.html 在最外層。</p>
+            <div class="tip"><b>上傳限制：</b>用瀏覽器上傳時，單一檔案 25 MB 以內，一次最多 100 個檔案。照片太大可以先壓縮。</div></div></li>
+        </ol>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 單元 4 -->
+  <section class="unit key" id="u4"><div class="wrap">
+    <div class="uhead"><span class="no">單元 4 · 重點</span><h2>用 GitHub Pages 發布網頁</h2></div>
+    <p class="intro">這是整份教學最重要的一段：只要在設定裡選好分支，GitHub 就會幫你把網頁發布成公開網址。</p>
+    <div class="ugrid">
+      <div class="vcol"><div class="player"><video data-unit="4" controls preload="metadata" playsinline></video></div><div class="vmeta" data-meta="4"></div>
+        <div class="keynote"><b>你的網址：</b><span class="mono">https://<b>帳號</b>.github.io/<b>repository 名稱</b>/</span><br>可以用下方的<a href="#tools">網址產生器</a>算出你的網址。</div></div>
+      <div>
+        <ol class="steps">
+          <li><div><h3>打開 Settings</h3><p>在你的 repository 頁面，點上方分頁最右邊的 <span class="ui">⚙ Settings</span>。視窗太窄時，它可能收在 <span class="ui">···</span> 選單裡。</p></div></li>
+          <li><div><h3>左側選 Pages</h3><p>在左側欄的 <span class="ui">Code and automation</span> 區塊，點 <span class="ui">Pages</span>。</p></div></li>
+          <li><div><h3>設定來源</h3><p>在 <span class="ui">Build and deployment</span>：</p>
+            <ul>
+              <li><span class="ui">Source</span> 選 <span class="ui">Deploy from a branch</span></li>
+              <li><span class="ui">Branch</span> 從 <code>None</code> 改成 <code>main</code></li>
+              <li>旁邊的資料夾選 <code>/ (root)</code></li>
+              <li>按 <span class="ui">Save</span></li>
+            </ul></div></li>
+          <li><div><h3>等它發布</h3><p>GitHub 會在背景發布網頁，可以到 <span class="ui">Actions</span> 分頁看到 <code>pages build and deployment</code> 正在執行。通常一兩分鐘就好，GitHub 官方說明最多可能要 10 分鐘。</p>
+            <p>重新整理 Pages 設定頁，看到 <span class="ui">Your site is live at</span> 加上網址，就是成功了，按 <span class="ui">Visit site</span> 打開。</p></div></li>
+          <li><div><h3>分享網址</h3><p>網址是 <code>https://你的帳號.github.io/my-portfolio/</code>。帳號名稱有大寫字母，網址會自動變成小寫。把網址傳給同學或交給老師就完成了。</p>
+            <div class="tip"><b>想要更短的網址？</b>把 repository 取名為 <code>你的帳號.github.io</code>，網址就會是 <code>https://你的帳號.github.io/</code>。每個帳號只能有一個這種網站。</div></div></li>
+        </ol>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 單元 5 -->
+  <section class="unit" id="u5"><div class="wrap">
+    <div class="uhead"><span class="no">單元 5</span><h2>更新網頁與常見錯誤</h2></div>
+    <p class="intro">發布之後還想修改，以及遇到問題時該從哪裡找原因。</p>
+    <div class="ugrid">
+      <div class="vcol"><div class="player"><video data-unit="5" controls preload="metadata" playsinline></video></div><div class="vmeta" data-meta="5"></div></div>
+      <div>
+        <ol class="steps">
+          <li><div><h3>修改後再上傳</h3><p>在電腦上改好檔案，再用 <span class="ui">Add file</span> → <span class="ui">Upload files</span> 上傳。同名的檔案會覆蓋舊版，寫說明後按 <span class="ui green">Commit changes</span>。</p>
+            <p>小地方要改，也可以直接在 GitHub 點開檔案，按右上角的鉛筆圖示編輯，改完一樣要 Commit changes。</p></div></li>
+          <li><div><h3>自動重新發布</h3><p>每次 commit，GitHub Pages 都會自動重新發布，不用再改設定。等一兩分鐘再打開網址；還是舊的，就按 <kbd>Ctrl</kbd>＋<kbd>F5</kbd> 強制重新整理（Mac：<kbd>⌘</kbd>＋<kbd>Shift</kbd>＋<kbd>R</kbd>）。</p></div></li>
+          <li><div><h3>看到 404</h3><p>代表 GitHub Pages 找不到首頁。檢查三件事：有沒有 index.html、檔名是不是全小寫、是不是被放進子資料夾裡。</p></div></li>
+          <li><div><h3>圖片破圖、樣式沒套用</h3><p>多半是路徑問題。不要用 <code>C:\</code> 開頭的路徑；GitHub 的伺服器會分大小寫，<code>Photo.JPG</code> 和 <code>photo.jpg</code> 是不同的檔案。</p></div></li>
+          <li><div><h3>查看版本紀錄</h3><p>在 repository 首頁點檔案列表上方的 commit 數量（例如「3 Commits」），可以看到每次修改。點某個版本旁的 <span class="ui">&lt;&gt;</span>，就能看到那個版本當時的所有檔案。</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 工具 -->
+  <section class="tools" id="tools"><div class="wrap">
+    <h2>上傳與發布小工具</h2>
+    <p class="muted">算出你的網址、上傳前逐項確認、出錯時快速找原因。</p>
+    <div class="tgrid">
+      <div class="card">
+        <h3>網址產生器</h3>
+        <p class="sub">輸入你的帳號和 repository 名稱，看看發布後的網址。</p>
+        <label class="f" for="inUser">GitHub 帳號名稱<input type="text" id="inUser" value="your-name" autocomplete="off" spellcheck="false"></label>
+        <label class="f" for="inRepo">repository 名稱<input type="text" id="inRepo" value="my-portfolio" autocomplete="off" spellcheck="false"></label>
+        <div class="urlout" id="urlOut" aria-live="polite"></div>
+        <div class="row"><button type="button" class="btn" id="copyUrl">複製網址</button><span class="small muted">預設值是範例，請換成你自己的。</span></div>
+        <ul class="msgs" id="urlMsgs"></ul>
+      </div>
+      <div class="card">
+        <h3>上傳前檢查清單</h3>
+        <p class="sub">全部打勾再上傳，可以避開大部分的錯誤。勾選狀態只存在你這台裝置的瀏覽器。</p>
+        <div class="progress" aria-hidden="true"><i id="ckBar"></i></div>
+        <ul class="checklist" id="checklist"></ul>
+        <div class="row"><span class="ready" id="ckMsg"></span><button type="button" class="btn" id="ckReset">全部取消</button></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>問題排除</h3>
+      <p class="sub">選一個你遇到的狀況。</p>
+      <div class="symptoms" id="symptoms" role="group" aria-label="問題"></div>
+      <div class="fix" id="fix" aria-live="polite"></div>
+    </div>
+  </div></section>
+
+  <!-- 常見問題 -->
+  <section class="tools" id="faq"><div class="wrap prose">
+    <h2>常見問題</h2>
+    <details class="faq" open><summary>GitHub Pages 要錢嗎？</summary><div>用在公開（Public）的 repository 是免費的。Private repository 要付費方案才能使用 Pages。</div></details>
+    <details class="faq"><summary>Settings 裡找不到 Pages？</summary><div>先確認你在自己的 repository 裡（網址是 <code>github.com/你的帳號/repository 名稱</code>），而且 repository 是 Public。只有擁有者看得到 Settings。</div></details>
+    <details class="faq"><summary>網頁有容量限制嗎？</summary><div>發布的網站最大 1 GB，每月流量約 100 GB 的軟性上限，一般作業網站不會碰到。瀏覽器上傳單一檔案限 25 MB。</div></details>
+    <details class="faq"><summary>可以放什麼內容？</summary><div>作品集、作業、社團介紹都很適合。GitHub 不允許用 Pages 經營網路商店或收取密碼、信用卡等敏感資料。也記得所有人都看得到，不要放個人隱私資料。</div></details>
+    <details class="faq"><summary>如果我用的是 Wix、Canva 這類網站產生器？</summary><div>GitHub Pages 放的是 HTML、CSS、JavaScript、圖片這類靜態檔案。能匯出成 HTML 檔的作品就能放；無法匯出的，就沒辦法放上 GitHub Pages。</div></details>
+    <details class="faq"><summary>網頁能被 Google 搜尋到嗎？</summary><div>公開網站可能被搜尋引擎收錄，但需要一段時間，不保證一定出現。要交作業時，直接分享網址最可靠。</div></details>
+    <details class="faq"><summary>下一步可以學什麼？</summary><div>熟悉之後，可以試試 GitHub Desktop（圖形化的桌面程式）或 git 指令，修改和更新會更方便。</div></details>
+  </div></section>
+
+  <footer><div class="wrap">
+    <p>影片旁白為電腦合成語音（Microsoft 神經語音「曉臻」，台灣口音）。影片與畫面中的帳號 <code>your-name</code>、檔案內容與時間都是教學假設；介面為示意畫面，實際可能因 GitHub 改版略有不同。操作步驟依據 GitHub 官方文件整理：</p>
+    <ul>
+      <li><a href="https://docs.github.com/en/pages/quickstart" target="_blank" rel="noopener">Quickstart for GitHub Pages</a></li>
+      <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" target="_blank" rel="noopener">GitHub Pages limits</a></li>
+      <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites" target="_blank" rel="noopener">Troubleshooting 404 errors for GitHub Pages sites</a></li>
+      <li><a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository" target="_blank" rel="noopener">Adding a file to a repository</a></li>
+    </ul>
+  </div></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const VIDEOS = {"1": {"mp4": "videos/unit1.mp4", "poster": "videos/unit1.jpg", "len": "1:20", "cues": [[0.8, 3.22, "單元一，認識 GitHub。"], [6.78, 10.95, "你用 HTML 和 CSS 做好了一個網頁，"], [11.3, 14.88, "但它現在只存在你自己的電腦裡。"], [15.23, 21.12, "就算把路徑傳給同學，他的電腦上也找不到這個檔案。"], [22.94, 26.55, "GitHub 是放在網路上的專案倉庫。"], [26.9, 31.71, "每個專案會有一個 repository，中文叫儲存庫，"], [32.06, 36.16, "你可以把它想成一個放在雲端的資料夾。"], [39.9, 46.1, "每次你把修改存進 GitHub，就叫做一次 commit，中文是提交。"], [46.45, 51.97, "每個 commit 都會留下紀錄：改了什麼、什麼時候改的。"], [52.32, 55.9, "改壞了，也能回頭看舊的版本。"], [57.73, 61.56, "GitHub 還有一個免費功能叫 GitHub Pages。"], [61.91, 67.08, "它會把 repository 裡的網頁，變成一個真正的網址。"], [67.43, 72.99, "把網址傳給任何人，對方都能用手機或電腦打開。"], [75.21, 78.36, "下一單元，建立 repository。"]]}, "2": {"mp4": "videos/unit2.mp4", "poster": "videos/unit2.jpg", "len": "1:34", "cues": [[0.8, 4.45, "單元二，建立帳號與 repository。"], [6.78, 13.15, "先到 github.com 註冊帳號，填 Email、密碼和帳號名稱。"], [13.5, 17.48, "帳號名稱會出現在你的網頁網址裡，"], [17.83, 26.65, "建議用英文小寫，短一點、好記。最後到信箱收驗證碼完成註冊。"], [28.46, 32.16, "登入後，按畫面右上角的加號，"], [32.51, 37.34, "在選單裡選 New repository，建立新的儲存庫。"], [42.83, 53.59, "Repository name 填 my-portfolio。名稱用英文小寫，單字之間用減號連接，不要有空格或中文。"], [53.94, 61.21, "可見度選 Public。免費帳號的 GitHub Pages 只能用在公開的 repository。"], [61.56, 66.7, "再把 Add README 打開，GitHub 會先幫你建一個說明檔。"], [68.52, 72.64, "拉到最下面，按綠色的 Create repository。"], [72.99, 80.59, "畫面跳到新的 repository，網址是 github.com／你的帳號／my-portfolio。"], [80.94, 86.78, "裡面已經有一個 README.md，接下來就可以放網頁檔案了。"], [88.99, 92.41, "下一單元，上傳網頁檔案。"]]}, "3": {"mp4": "videos/unit3.mp4", "poster": "videos/unit3.jpg", "len": "1:42", "cues": [[0.8, 3.98, "單元三，上傳網頁檔案。"], [6.78, 15.57, "上傳前先檢查資料夾。首頁檔名一定要是 index.html，全部小寫。"], [15.92, 22.57, "index.html 要放在資料夾的最外層，不要再包一層資料夾。"], [22.92, 32.17, "網頁裡的圖片要用相對路徑，例如 images/photo.jpg，不要寫成 C 槽開頭的路徑。"], [33.99, 38.99, "回到 repository 頁面，按檔案列表上方的 Add file，"], [39.34, 41.11, "選 Upload files。"], [48.35, 56.37, "打開電腦上的作品集資料夾，按 Ctrl 加 A，全選裡面的檔案和資料夾。"], [56.72, 60.09, "把它們一起拖進 GitHub 的上傳框。"], [60.44, 72.36, "注意：要拖資料夾「裡面」的東西。整個資料夾拖進去，網址會多一層，GitHub Pages 會找不到首頁。"], [74.19, 81.34, "拉到下方的 Commit changes，寫一句說明，例如「上傳作品集網頁」。"], [81.69, 86.74, "保持 Commit directly to the main branch，按綠色的 Commit changes。"], [87.09, 95.09, "回到檔案列表，就會看到 index.html、style.css 和 images 資料夾。"], [97.3, 100.13, "下一單元，發布網頁。"]]}, "4": {"mp4": "videos/unit4.mp4", "poster": "videos/unit4.jpg", "len": "1:52", "cues": [[0.8, 4.68, "單元四，用 GitHub Pages 發布網頁。"], [6.78, 8.77, "打開你的 repository，"], [9.12, 14.3, "在上方那排分頁的最右邊，點齒輪圖示的 Settings。"], [21.15, 24.89, "進入設定頁後，看左側的選單。"], [25.24, 28.97, "在 Code and automation 這一區，點 Pages。"], [36.81, 40.87, "在 Build and deployment，Source 選 Deploy from a branch。"], [41.22, 47.22, "Branch 原本是 None，點開改成 main，旁邊的資料夾選斜線 root。"], [47.57, 49.73, "最後按 Save 儲存。"], [57.68, 64.27, "儲存後，GitHub 會在背景發布網頁，可以到 Actions 分頁看進度。"], [64.62, 68.95, "通常一兩分鐘就好，最久大約十分鐘。"], [69.3, 78.61, "回到 Pages 設定頁，看到 Your site is live at 加上網址，就代表成功了，按 Visit site 打開看看。"], [80.41, 91.39, "你的網址會長這樣：https，冒號斜線斜線，你的帳號，點 github 點 io，斜線，repository 名稱。"], [91.74, 98.97, "前面是帳號，後面是 repository 名稱，中間的 github.io 固定不變。"], [99.32, 104.85, "把這個網址傳給同學或老師，就能看到你的作品了。"], [107.06, 110.28, "下一單元，更新與除錯。"]]}, "5": {"mp4": "videos/unit5.mp4", "poster": "videos/unit5.jpg", "len": "2:09", "cues": [[0.8, 4.53, "單元五，更新網頁與常見錯誤。"], [6.78, 12.0, "在電腦上改好檔案，例如修改了 style.css。"], [12.35, 20.22, "用同樣的方法 Upload files，同名的檔案會覆蓋舊版，再寫說明按 Commit changes。"], [20.57, 27.37, "小地方要改，也可以直接在 GitHub 點開檔案，按鉛筆圖示編輯。"], [29.18, 35.27, "每次 commit，GitHub Pages 都會自動重新發布，不用再改設定。"], [35.62, 40.16, "等一下再打開網址，就會看到新的版本。"], [40.51, 48.34, "如果還是舊的，按 Ctrl 加 F5 強制重新整理；Mac 按 Command、Shift 加 R。"], [50.16, 56.05, "打開網址看到 404，代表 GitHub Pages 找不到首頁。"], [56.4, 68.57, "最常見的三個原因：沒有 index.html、檔名大小寫不對，例如 Index.html，或是首頁被放在子資料夾裡。"], [68.92, 76.68, "把檔名改成全小寫的 index.html，並放在 repository 最外層就能解決。"], [78.5, 85.2, "圖片在自己電腦看得到，上傳後卻破圖，多半是路徑問題。"], [85.55, 96.58, "不要用 C 槽開頭的路徑；GitHub 的伺服器也會分大小寫，Photo.JPG 和 photo.jpg 是不同的檔案。"], [96.93, 102.45, "改成和檔名完全一樣的相對路徑，圖片就會出現。"], [104.27, 108.08, "每一次 commit 都留在 repository 的紀錄裡。"], [108.42, 113.61, "點開 commit 列表，可以看到每個版本的說明和時間，"], [113.96, 122.31, "也能打開某個版本，看當時所有的檔案。改壞了，照著改回來就好。"], [124.52, 129.1, "恭喜完成！把網址分享出去吧。"]]}};
+(() => {
+  const $ = s => document.querySelector(s);
+  const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 1500); };
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+  /* 影片與旁白字幕（顯示在影片下方，不遮住畫面） */
+  let subsOn = store.get("gh101.subs") !== "0"; const subViews = [];
+  document.querySelectorAll("video[data-unit]").forEach(v => {
+    const d = VIDEOS[v.dataset.unit]; if (!d) return;
+    v.src = d.mp4; if (d.poster) v.poster = d.poster;
+    const sub = document.createElement("div"); sub.className = "subline"; sub.setAttribute("aria-hidden", "true");
+    v.closest(".player").after(sub);
+    const show = () => { if (!subsOn) { sub.hidden = true; return; } sub.hidden = false; const t = v.currentTime, c = (d.cues || []).find(c => t >= c[0] && t <= c[1]); sub.textContent = c ? c[2] : "　"; };
+    v.addEventListener("timeupdate", show); v.addEventListener("seeked", show); subViews.push(show); show();
+  });
+  document.querySelectorAll("[data-meta]").forEach(el => {
+    const d = VIDEOS[el.dataset.meta]; if (!d) return;
+    el.innerHTML = `<span>${d.len}</span><button type="button" class="subtog"></button>`;
+  });
+  const subLabel = () => document.querySelectorAll(".subtog").forEach(b => { b.textContent = subsOn ? "隱藏旁白字幕" : "顯示旁白字幕"; b.setAttribute("aria-pressed", subsOn); });
+  document.addEventListener("click", e => { if (!e.target.closest(".subtog")) return; subsOn = !subsOn; store.set("gh101.subs", subsOn ? "1" : "0"); subLabel(); subViews.forEach(f => f()); });
+  subLabel();
+
+  /* 頂列：目前單元 */
+  const secs = [...document.querySelectorAll("section[id]")], links = [...document.querySelectorAll(".bar nav a")];
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+      links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+      const on = links.find(a => a.classList.contains("on")); if (on) { const nav = on.parentElement; nav.scrollLeft += on.getBoundingClientRect().left - nav.getBoundingClientRect().left - 8; }
+    }), { rootMargin: "-30% 0px -60% 0px" });
+    secs.forEach(s => io.observe(s));
+  }
+
+  /* 網址產生器 */
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function urlCalc() {
+    const rawU = $("#inUser").value.trim(), rawR = $("#inRepo").value.trim(), msgs = [];
+    const u = rawU.toLowerCase(), r = rawR;
+    if (!rawU) msgs.push(["bad", "請輸入帳號名稱。"]);
+    else {
+      if (!/^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/.test(rawU)) msgs.push(["bad", "GitHub 帳號只能有英文、數字和 -，不能用 - 開頭或結尾、不能連續兩個 -，最長 39 個字元。"]);
+      if (rawU !== u) msgs.push(["info", "帳號裡的大寫字母，在網址裡會變成小寫。"]);
+    }
+    if (!rawR) msgs.push(["bad", "請輸入 repository 名稱。"]);
+    else {
+      if (/\s/.test(rawR)) msgs.push(["bad", "repository 名稱有空格。GitHub 會把空格換成 -，建議一開始就用 - 連接。"]);
+      if (/[^\x00-\x7F]/.test(rawR)) msgs.push(["bad", "repository 名稱有中文或全形字。請改用英文、數字和 -。"]);
+      else if (/[^A-Za-z0-9._-]/.test(rawR.replace(/\s/g, ""))) msgs.push(["bad", "repository 名稱只能用英文、數字、-、_ 和 .。"]);
+      if (/[A-Z]/.test(rawR)) msgs.push(["info", "repository 名稱有大寫。網址的這一段會照原樣顯示，建議全部用小寫，比較不會打錯。"]);
+    }
+    const isUserSite = rawR && rawU && r.toLowerCase() === `${u}.github.io`;
+    let html;
+    if (isUserSite) { html = `https://<span class="u">${esc(u)}</span>.github.io/`; msgs.push(["ok", "這是你帳號的主網站，網址最短，每個帳號只能有一個。"]); }
+    else html = `https://<span class="u">${esc(u || "帳號")}</span>.github.io/<span class="r">${esc((r || "repository").replace(/\s+/g, "-"))}</span>/`;
+    if (!msgs.some(m => m[0] === "bad") && !isUserSite) msgs.push(["ok", "名稱沒問題。發布成功後，就能用這個網址打開。"]);
+    $("#urlOut").innerHTML = html;
+    $("#urlMsgs").innerHTML = msgs.map(([k, s]) => `<li class="${k}">${esc(s)}</li>`).join("");
+  }
+  ["#inUser", "#inRepo"].forEach(s => $(s).addEventListener("input", urlCalc)); urlCalc();
+  $("#copyUrl").addEventListener("click", async e => {
+    const text = $("#urlOut").textContent, b = e.currentTarget;
+    try { await navigator.clipboard.writeText(text); b.textContent = "已複製"; b.classList.add("done"); setTimeout(() => { b.textContent = "複製網址"; b.classList.remove("done"); }, 1300); }
+    catch { const r = document.createRange(); r.selectNodeContents($("#urlOut")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("已選取，請按 Ctrl+C 複製"); }
+  });
+
+  /* 檢查清單 */
+  const CK = [
+    ["首頁檔名是 index.html", "全部小寫，不是 Index.html 或 index.htm"],
+    ["index.html 在資料夾最外層", "不在任何子資料夾裡"],
+    ["圖片、CSS 用相對路徑", "例如 images/photo.jpg、style.css，沒有 C:\\ 開頭"],
+    ["路徑大小寫和檔名完全一樣", "Photo.JPG 和 photo.jpg 是不同檔案"],
+    ["檔名沒有空格和中文", "用英文、數字和 -，例如 about-me.html"],
+    ["每個檔案都小於 25 MB", "照片太大先壓縮"],
+    ["repository 是 Public", "免費帳號的 Pages 只能用在公開 repository"],
+    ["沒有放個人隱私資料", "網站任何人都看得到，不要放電話、地址、學號"],
+  ];
+  let ck = []; try { ck = JSON.parse(store.get("gh101.check") || "[]"); } catch {}
+  $("#checklist").innerHTML = CK.map(([a, b], i) => `<li><label><input type="checkbox" id="ck${i}" ${ck[i] ? "checked" : ""}><span>${esc(a)}<small>${esc(b)}</small></span></label></li>`).join("");
+  function ckRender() {
+    const n = ck.filter(Boolean).length; $("#ckBar").style.width = (n / CK.length * 100) + "%";
+    $("#ckMsg").textContent = n === CK.length ? "全部完成，可以上傳了！" : `已完成 ${n}／${CK.length}`;
+    $("#ckMsg").style.color = n === CK.length ? "var(--teal)" : "var(--ink-2)";
+  }
+  $("#checklist").addEventListener("change", e => { const i = +e.target.id.slice(2); ck[i] = e.target.checked; store.set("gh101.check", JSON.stringify(ck)); ckRender(); });
+  $("#ckReset").addEventListener("click", () => { ck = []; store.set("gh101.check", "[]"); document.querySelectorAll("#checklist input").forEach(x => x.checked = false); ckRender(); });
+  ckRender();
+
+  /* 問題排除 */
+  const FIX = [
+    ["網址打開是 404", "GitHub Pages 找不到首頁", ["確認 repository 最外層有 index.html（全部小寫）。", "如果首頁在子資料夾裡（例如 my-portfolio/index.html），把裡面的檔案移到最外層，或重新上傳資料夾裡面的檔案。", "確認 Settings → Pages 的 Branch 是 main、資料夾是 / (root)。", "剛發布或剛修改時，等幾分鐘再試。"]],
+    ["圖片破圖", "圖片路徑不對", ["打開 index.html，找到 <img src=\"…\">。", "路徑改成相對路徑，例如 images/photo.jpg。", "比對大小寫：網址裡的大小寫要和 GitHub 上的檔名完全一樣。", "確認圖片檔真的有上傳，並在正確的資料夾裡。"]],
+    ["樣式（CSS）沒套用", "CSS 路徑不對或檔名大小寫不同", ["檢查 <link rel=\"stylesheet\" href=\"…\"> 的路徑。", "style.css 和 index.html 在同一層時，寫 href=\"style.css\" 即可。", "檔名大小寫要一致，Style.css 和 style.css 不同。"]],
+    ["改了但網頁沒變", "還在發布，或瀏覽器用了舊的快取", ["到 Actions 分頁，確認最新一次的 pages build and deployment 已經完成。", "按 Ctrl＋F5 強制重新整理（Mac：⌘＋Shift＋R）。", "確認修改有 Commit changes，檔案列表上顯示的是新的說明。"]],
+    ["找不到 Pages 選項", "不在自己的 repository，或 repository 是 Private", ["確認網址是 github.com/你的帳號/repository 名稱。", "只有擁有者看得到 Settings。", "免費帳號要把 repository 改成 Public：Settings → General 最下方的 Change visibility。"]],
+    ["拖曳上傳沒反應", "瀏覽器或檔案的限制", ["改按上傳框裡的 choose your files 選檔案。", "一次最多 100 個檔案，單一檔案 25 MB 以內。", "換用 Chrome 或 Edge 再試一次。"]],
+  ];
+  let sym = 0;
+  function fixRender() {
+    $("#symptoms").innerHTML = FIX.map((f, i) => `<button type="button" data-i="${i}" aria-pressed="${i === sym}">${esc(f[0])}</button>`).join("");
+    const f = FIX[sym];
+    $("#fix").innerHTML = `<h4>可能原因：${esc(f[1])}</h4><ol>${f[2].map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
+  }
+  $("#symptoms").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { sym = +b.dataset.i; fixRender(); } });
+  fixRender();
+})();
+</script>
+
+</body>
+</html>

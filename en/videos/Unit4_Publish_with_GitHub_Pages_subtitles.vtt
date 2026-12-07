@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:02.545
+Your files are on GitHub now
+
+00:00:02.565 --> 00:00:06.113
+but people can only see the code, not the web page.
+
+00:00:06.133 --> 00:00:09.416
+In this unit, we'll use GitHub Pages
+
+00:00:09.436 --> 00:00:11.324
+a free built-in feature
+
+00:00:11.344 --> 00:00:14.676
+to turn it into a link anyone can open.
+
+00:00:14.696 --> 00:00:18.637
+Step one: open your repository, and click Settings
+
+00:00:18.657 --> 00:00:22.082
+the tab with the gear icon on the far right.
+
+00:00:22.102 --> 00:00:24.897
+Step two: in the menu on the left
+
+00:00:24.917 --> 00:00:27.684
+scroll down and click Pages.
+
+00:00:27.704 --> 00:00:30.726
+Step three: choose where to publish from.
+
+00:00:30.746 --> 00:00:33.239
+Set Source to Deploy from a branch.
+
+00:00:33.259 --> 00:00:36.253
+Branch starts as None, so change it to main.
+
+00:00:36.273 --> 00:00:39.513
+Keep the folder as root, and click Save.
+
+00:00:39.533 --> 00:00:42.490
+Step four: wait for it to publish.
+
+00:00:42.510 --> 00:00:44.503
+It usually takes a minute or two
+
+00:00:44.523 --> 00:00:46.516
+and at most about ten minutes.
+
+00:00:46.536 --> 00:00:47.753
+Refresh the page
+
+00:00:47.773 --> 00:00:50.279
+and when you see your site's address at the top
+
+00:00:50.299 --> 00:00:51.763
+you're live!
+
+00:00:51.783 --> 00:00:55.329
+Your address has three parts: your username first
+
+00:00:55.349 --> 00:00:57.697
+then a middle part that never changes
+
+00:00:57.717 --> 00:01:00.734
+and finally your repository name.
+
+00:01:00.754 --> 00:01:03.526
+Send the link to your classmates or your teacher.
+
+00:01:03.546 --> 00:01:06.382
+It opens on any phone or computer.
+
+00:01:06.402 --> 00:01:06.974
+Next
+
+00:01:06.994 --> 00:01:10.758
+we'll learn how to update your site and fix common errors.

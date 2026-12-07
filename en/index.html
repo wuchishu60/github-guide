@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GitHub for Beginners</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: same visual language as the tutorial videos. Top: five-unit route map; each unit is a "video + steps" two-column block;
+   unit 4 (publish) is emphasised, followed by the URL generator, pre-upload checklist and troubleshooting. */
+:root {
+  --paper: #F6F3EC; --sheet: #FFFFFF; --ink: #1B2A4A; --ink-2: #566074; --ink-3: #8A909B;
+  --rule: #DDD7CB; --rule-2: #EAE5DA; --code: #EFEBE2;
+  --navy: #1B2A4A; --gold: #9C7230; --gold-bg: #F5ECDB; --teal: #2F7D6E; --teal-bg: #E3F0EC; --red: #B54A3C; --red-bg: #F6E6E3; --blue: #3A6EA5;
+  --on-accent: #FFFFFF;
+  --sans: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #141A24; --sheet: #1C2431; --ink: #E7E9EE; --ink-2: #AEB6C3; --ink-3: #7E8796; --rule: #303A4A; --rule-2: #252E3C; --code: #10151D;
+  --navy: #8FB0DD; --gold: #E0B26A; --gold-bg: #3A3020; --teal: #6CC1AA; --teal-bg: #18332D; --red: #E58A7D; --red-bg: #3B2422; --blue: #8FB6E6; --on-accent: #141A24; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #141A24; --sheet: #1C2431; --ink: #E7E9EE; --ink-2: #AEB6C3; --ink-3: #7E8796; --rule: #303A4A; --rule-2: #252E3C; --code: #10151D;
+  --navy: #8FB0DD; --gold: #E0B26A; --gold-bg: #3A3020; --teal: #6CC1AA; --teal-bg: #18332D; --red: #E58A7D; --red-bg: #3B2422; --blue: #8FB6E6; --on-accent: #141A24; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 66px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.8; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sheet); }
+a { color: var(--blue); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; line-height: 1.3; }
+p, li { text-wrap: pretty; }
+p { margin: 0 0 12px; }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+code { background: var(--code); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; }
+kbd { font-family: var(--mono); font-size: .85em; border: 1px solid var(--rule); border-bottom-width: 3px; border-radius: 5px; padding: 0 6px; background: var(--sheet); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.muted { color: var(--ink-2); }
+.small { font-size: 14px; }
+
+/* Top bar */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--sheet); border-bottom: 1px solid var(--rule); }
+.bar .wrap { display: flex; align-items: center; gap: 14px; height: 56px; }
+.bar .name { font-weight: 900; font-size: 19px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.bar nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+.bar nav::-webkit-scrollbar { display: none; }
+.bar nav a:first-child { margin-left: auto; }
+.bar nav a { white-space: nowrap; text-decoration: none; color: var(--ink-2); font-size: 14px; padding: 4px 10px; border-radius: 6px; }
+.bar nav a:hover { background: var(--rule-2); color: var(--ink); }
+.bar nav a.on { background: var(--gold-bg); color: var(--gold); font-weight: 700; }
+
+/* Hero */
+.hero { padding-block: 44px 24px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 960px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
+.hero .badge { display: inline-block; background: var(--gold); color: var(--on-accent); font-weight: 700; font-size: 14px; padding: 3px 14px; border-radius: 99px; }
+.hero h1 { font-weight: 900; font-size: clamp(36px, 5.4vw, 58px); margin-top: 14px; letter-spacing: .01em; }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero .lede { font-size: 18px; margin-top: 16px; color: var(--ink); max-width: 34rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.facts span { font-size: 14px; border: 1px solid var(--rule); background: var(--sheet); border-radius: 99px; padding: 3px 12px; color: var(--ink-2); }
+.hero-video { min-width: 0; }
+
+/* Video */
+.player { background: #0F1520; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 34px rgba(27,42,74,.16); aspect-ratio: 16 / 9; max-width: 100%; }
+.player video { width: 100%; height: 100%; display: block; background: #F6F3EC; }
+.vmeta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; font-size: 13px; color: var(--ink-3); margin-top: 8px; }
+.vmeta a { color: var(--ink-2); }
+.subline { margin-top: 8px; min-height: 3.3em; background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.subtog { font-size: 13px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink-2); border-radius: 6px; padding: 1px 10px; }
+.subtog:hover { color: var(--ink); }
+
+/* Route map */
+.route { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
+.route::before { content: ""; position: absolute; left: 10%; right: 10%; top: 26px; height: 4px; background: var(--rule); border-radius: 2px; }
+.route li { text-align: center; position: relative; }
+.route a { text-decoration: none; color: var(--ink); display: grid; justify-items: center; gap: 6px; padding: 0 4px; }
+.route .dot { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 22px; background: var(--sheet); border: 3px solid var(--rule); color: var(--ink-3); position: relative; z-index: 1; transition: transform .15s; }
+.route a:hover .dot { transform: scale(1.06); border-color: var(--gold); color: var(--gold); }
+.route .key .dot { background: var(--gold); border-color: var(--gold); color: var(--on-accent); }
+.route .lbl { font-size: 14px; font-weight: 500; line-height: 1.4; }
+.route .key .lbl::after { content: "Key unit"; display: block; font-size: 12px; color: var(--gold); font-weight: 700; }
+
+/* Units */
+section.unit { padding-block: 56px 8px; border-top: 1px solid var(--rule); }
+.uhead { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.uhead .no { font-weight: 900; font-size: 15px; color: var(--on-accent); background: var(--navy); border-radius: 99px; padding: 2px 14px; }
+.unit.key .uhead .no { background: var(--gold); }
+.uhead h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 900; }
+.unit > .wrap > .intro { color: var(--ink-2); max-width: 46rem; margin-bottom: 22px; }
+.ugrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+@media (min-width: 980px) { .ugrid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } .ugrid .vcol { position: sticky; top: 76px; align-self: start; } }
+.ugrid > * { min-width: 0; }
+.keynote { background: var(--gold-bg); border-radius: 10px; padding: 12px 16px; margin-top: 14px; font-size: 15px; }
+.keynote b { color: var(--gold); }
+
+ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 12px; padding: 14px 0; border-top: 1px solid var(--rule-2); margin: 0; }
+ol.steps > li:first-child { border-top: 0; padding-top: 0; }
+ol.steps > li::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--on-accent); font-weight: 900; display: grid; place-items: center; font-size: 16px; margin-top: 2px; }
+ol.steps > li > div { min-width: 0; }
+ol.steps h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+ol.steps p { margin-bottom: 6px; }
+.ui { font-weight: 700; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 0 7px; white-space: nowrap; font-size: .92em; }
+.ui.green { background: var(--teal); color: var(--on-accent); border-color: var(--teal); }
+.warn, .tip { border-radius: 8px; padding: 9px 14px; margin: 8px 0 4px; font-size: 15px; }
+.warn { background: var(--red-bg); }
+.warn b { color: var(--red); }
+.tip { background: var(--teal-bg); }
+.tip b { color: var(--teal); }
+
+/* Tool cards */
+section.tools { padding-block: 56px 8px; border-top: 1px solid var(--rule); }
+.tools h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 900; margin-bottom: 8px; }
+.tgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 20px; }
+@media (min-width: 920px) { .tgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+.card h3 { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+.card .sub { color: var(--ink-2); font-size: 14px; margin-bottom: 14px; }
+label.f { display: grid; gap: 4px; font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+input[type=text] { font: inherit; font-family: var(--mono); font-size: 15px; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); width: 100%; min-width: 0; }
+.urlout { background: var(--code); border-radius: 10px; padding: 12px 14px; font-family: var(--mono); font-size: 15px; overflow-wrap: anywhere; line-height: 1.6; }
+.urlout .u { color: var(--gold); font-weight: 700; }
+.urlout .r { color: var(--teal); font-weight: 700; }
+.msgs { list-style: none; padding: 0; margin: 10px 0 0; font-size: 14px; }
+.msgs li { padding: 4px 0 4px 24px; position: relative; }
+.msgs li::before { position: absolute; left: 0; font-weight: 900; }
+.msgs li.bad::before { content: "✕"; color: var(--red); }
+.msgs li.ok::before { content: "✓"; color: var(--teal); }
+.msgs li.info::before { content: "i"; color: var(--blue); font-family: var(--mono); }
+button { font: inherit; cursor: pointer; }
+.btn { font-size: 14px; font-weight: 700; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); border-radius: 8px; padding: 5px 12px; }
+.btn:hover { border-color: var(--ink-3); }
+.btn.done { color: var(--teal); border-color: var(--teal); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+
+.checklist { list-style: none; padding: 0; margin: 0; }
+.checklist li { border-top: 1px solid var(--rule-2); }
+.checklist li:first-child { border-top: 0; }
+.checklist label { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; padding: 9px 0; cursor: pointer; font-size: 15px; }
+.checklist input { width: 20px; height: 20px; margin-top: 4px; accent-color: var(--teal); }
+.checklist small { display: block; color: var(--ink-2); font-size: 13px; }
+.progress { height: 8px; background: var(--rule-2); border-radius: 4px; overflow: hidden; margin: 4px 0 12px; }
+.progress i { display: block; height: 100%; background: var(--teal); width: 0; transition: width .2s; }
+.ready { font-weight: 700; font-size: 15px; }
+
+.symptoms { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.symptoms button { font-size: 14px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 99px; padding: 5px 14px; }
+.symptoms button[aria-pressed="true"] { background: var(--navy); color: var(--on-accent); border-color: var(--navy); }
+.fix h4 { font-size: 17px; margin: 4px 0 8px; }
+.fix ol { margin: 0; padding-left: 1.3em; }
+.fix li { margin-bottom: 6px; }
+
+details.faq { border-top: 1px solid var(--rule); }
+details.faq:last-of-type { border-bottom: 1px solid var(--rule); }
+details.faq summary { cursor: pointer; padding: 12px 0; font-weight: 700; }
+details.faq > div { padding: 0 0 14px 18px; color: var(--ink-2); }
+.prose { max-width: 46rem; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule-2); vertical-align: top; }
+th { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+footer { border-top: 1px solid var(--rule); margin-top: 56px; padding-block: 22px 44px; font-size: 14px; color: var(--ink-2); }
+footer ul { padding-left: 1.2em; margin: 6px 0 0; }
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 6px 14px; border-radius: 6px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
+.toast.on { opacity: 1; }
+</style>
+
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="name" href="#top">GitHub for Beginners</a>
+  <nav aria-label="Units">
+    <a href="#u1">1 Meet</a><a href="#u2">2 Create</a><a href="#u3">3 Upload</a><a href="#u4">4 Publish</a><a href="#u5">5 Update</a><a href="#tools">Tools</a><a href="#faq">FAQ</a><a href="../" lang="zh-Hant">中文</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <span class="badge">5 units · each with a 1–2 minute narrated video</span>
+      <h1>Put the website you made<br><em>online</em> for everyone to see</h1>
+      <p class="lede">Use GitHub Pages, GitHub's free hosting, to turn a web page you designed into a real web address. Everything happens in your browser: no software to install and no commands to type.</p>
+      <div class="facts"><span>Free</span><span>Browser only</span><span>No coding experience needed</span></div>
+      <ol class="route" aria-label="Five units">
+        <li><a href="#u1"><span class="dot">1</span><span class="lbl">Meet GitHub</span></a></li>
+        <li><a href="#u2"><span class="dot">2</span><span class="lbl">Create a repository</span></a></li>
+        <li><a href="#u3"><span class="dot">3</span><span class="lbl">Upload your files</span></a></li>
+        <li class="key"><a href="#u4"><span class="dot">4</span><span class="lbl">Publish your site</span></a></li>
+        <li><a href="#u5"><span class="dot">5</span><span class="lbl">Update &amp; fix errors</span></a></li>
+      </ol>
+    </div>
+    <div class="hero-video">
+      <div class="player"><video data-unit="4" controls preload="metadata" playsinline><track kind="captions" srclang="en" label="English" src="videos/Unit4_Publish_with_GitHub_Pages_subtitles.vtt"></video></div>
+      <div class="vmeta"><span>Start with the key unit: Unit 4, "Publish with GitHub Pages"</span><a href="#u4">Read the steps →</a></div>
+    </div>
+  </div>
+
+  <!-- Unit 1 -->
+  <section class="unit" id="u1"><div class="wrap">
+    <div class="uhead"><span class="no">Unit 1</span><h2>Meet GitHub</h2></div>
+    <p class="intro">Before you start clicking, get to know three words you will see again and again.</p>
+    <div class="ugrid">
+      <div class="vcol"><div class="player"><video data-unit="1" controls preload="metadata" playsinline><track kind="captions" srclang="en" label="English" src="videos/Unit1_Meet_GitHub_subtitles.vtt"></video></div><div class="vmeta" data-meta="1"></div></div>
+      <div>
+        <ol class="steps">
+          <li><div><h3>Why put it online?</h3><p>While your page only lives on your computer, its address is a local path like <code>C:/Users/…/index.html</code>. If you send that to a classmate, their computer doesn't have the file, so it won't open.</p></div></li>
+          <li><div><h3>repository</h3><p>The place on GitHub that holds every file of one project. Think of it as a folder in the cloud. One portfolio website = one repository.</p></div></li>
+          <li><div><h3>commit</h3><p>Every time you save changes to GitHub, that's a commit. It records what changed and when, like a series of snapshots, so you can look back if something breaks.</p></div></li>
+          <li><div><h3>GitHub Pages</h3><p>GitHub's free website service. It turns the HTML, CSS and images in your repository into a public web address that anyone can open on a phone or computer.</p></div></li>
+        </ol>
+        <div class="tip"><b>GitHub isn't the same as Git:</b> Git is a tool that tracks versions; GitHub is a website that stores Git projects. This tutorial only uses the GitHub website, so you don't need to learn Git first.</div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- Unit 2 -->
+  <section class="unit" id="u2"><div class="wrap">
+    <div class="uhead"><span class="no">Unit 2</span><h2>Create an account and a repository</h2></div>
+    <p class="intro">Sign up for an account and create a repository for your portfolio.</p>
+    <div class="ugrid">
+      <div class="vcol"><div class="player"><video data-unit="2" controls preload="metadata" playsinline><track kind="captions" srclang="en" label="English" src="videos/Unit2_Create_Account_and_Repository_subtitles.vtt"></video></div><div class="vmeta" data-meta="2"></div></div>
+      <div>
+        <ol class="steps">
+          <li><div><h3>Sign up</h3><p>Go to <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>, enter your email, a password and a username, then enter the verification code from your inbox to finish.</p>
+            <div class="warn"><b>Your username becomes part of your web address.</b> Keep it lowercase, short and easy to remember. If you rename it later, your old address stops working.</div></div></li>
+          <li><div><h3>New repository</h3><p>After signing in, click <span class="ui">+</span> in the top-right corner and choose <span class="ui">New repository</span>.</p></div></li>
+          <li><div><h3>Name it and choose visibility</h3>
+            <p>Under <span class="ui">Repository name</span>, type <code>my-portfolio</code>. Use lowercase letters and join words with <code>-</code>: no spaces, no accented or non-English characters.</p>
+            <p>Set visibility to <span class="ui">Public</span> and turn on <span class="ui">Add README</span>.</p>
+            <div class="warn"><b>You must choose Public.</b> On a free account, GitHub Pages only works with public repositories; with Private, the publishing options won't appear.</div></div></li>
+          <li><div><h3>Create it</h3><p>Click the green <span class="ui green">Create repository</span>. The new page's address will be <code>github.com/your-username/my-portfolio</code>. That's your project folder.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- Unit 3 -->
+  <section class="unit" id="u3"><div class="wrap">
+    <div class="uhead"><span class="no">Unit 3</span><h2>Upload your web files</h2></div>
+    <p class="intro">Drag the web page files from your computer into your repository.</p>
+    <div class="ugrid">
+      <div class="vcol"><div class="player"><video data-unit="3" controls preload="metadata" playsinline><track kind="captions" srclang="en" label="English" src="videos/Unit3_Upload_Web_Files_subtitles.vtt"></video></div><div class="vmeta" data-meta="3"></div></div>
+      <div>
+        <ol class="steps">
+          <li><div><h3>Check your folder first</h3>
+            <p>Your home page must be named <code>index.html</code>, all lowercase, and sit at the top level of the folder. Images must use relative paths:</p>
+            <p><code>&lt;img src="images/photo.jpg"&gt;</code>&nbsp;&nbsp;✓<br><code>&lt;img src="C:\Users\you\Desktop\photo.jpg"&gt;</code>&nbsp;&nbsp;✕</p>
+            <p class="small muted">Use the <a href="#tools">pre-upload checklist</a> below to check each item.</p></div></li>
+          <li><div><h3>Open the upload page</h3><p>On your repository page, click <span class="ui">Add file</span> above the file list and choose <span class="ui">Upload files</span>.</p></div></li>
+          <li><div><h3>Drag your files in</h3><p>Open your portfolio folder on your computer, press <kbd>Ctrl</kbd> + <kbd>A</kbd> (Mac: <kbd>⌘</kbd> + <kbd>A</kbd>) to select every file and folder inside it, and drag them all into the upload box. Subfolders (such as images) keep their structure.</p>
+            <div class="warn"><b>Drag what's inside the folder, not the folder itself.</b> If you drag the whole my-portfolio folder in, your home page becomes <code>my-portfolio/index.html</code> and GitHub Pages can't find it.</div></div></li>
+          <li><div><h3>Commit changes</h3><p>Scroll down, write a short message such as "Upload portfolio site", keep <span class="ui">Commit directly to the main branch</span>, and click <span class="ui green">Commit changes</span>. Back in the file list, index.html should be at the top level.</p>
+            <div class="tip"><b>Upload limits:</b> in the browser, each file must be 25 MB or less, and you can upload up to 100 files at a time. Compress large photos first.</div></div></li>
+        </ol>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- Unit 4 -->
+  <section class="unit key" id="u4"><div class="wrap">
+    <div class="uhead"><span class="no">Unit 4 · Key unit</span><h2>Publish with GitHub Pages</h2></div>
+    <p class="intro">This is the most important part of the tutorial: choose a branch in the settings, and GitHub publishes your page at a public address.</p>
+    <div class="ugrid">
+      <div class="vcol"><div class="player"><video data-unit="4" controls preload="metadata" playsinline><track kind="captions" srclang="en" label="English" src="videos/Unit4_Publish_with_GitHub_Pages_subtitles.vtt"></video></div><div class="vmeta" data-meta="4"></div>
+        <div class="keynote"><b>Your address:</b> <span class="mono">https://<b>username</b>.github.io/<b>repository-name</b>/</span><br>Use the <a href="#tools">URL generator</a> below to work out yours.</div></div>
+      <div>
+        <ol class="steps">
+          <li><div><h3>Open Settings</h3><p>On your repository page, click <span class="ui">⚙ Settings</span>, the last tab on the right. If your window is narrow, it may be hidden in the <span class="ui">···</span> menu.</p></div></li>
+          <li><div><h3>Choose Pages on the left</h3><p>In the left sidebar, under <span class="ui">Code and automation</span>, click <span class="ui">Pages</span>.</p></div></li>
+          <li><div><h3>Set the source</h3><p>Under <span class="ui">Build and deployment</span>:</p>
+            <ul>
+              <li>Set <span class="ui">Source</span> to <span class="ui">Deploy from a branch</span></li>
+              <li>Change <span class="ui">Branch</span> from <code>None</code> to <code>main</code></li>
+              <li>Keep the folder as <code>/ (root)</code></li>
+              <li>Click <span class="ui">Save</span></li>
+            </ul></div></li>
+          <li><div><h3>Wait for it to publish</h3><p>GitHub publishes your site in the background; on the <span class="ui">Actions</span> tab you can see <code>pages build and deployment</code> running. It usually takes a minute or two; GitHub's docs say it can take up to 10 minutes.</p>
+            <p>Refresh the Pages settings page. When you see <span class="ui">Your site is live at</span> followed by your address, you're done. Click <span class="ui">Visit site</span> to open it.</p></div></li>
+          <li><div><h3>Share your link</h3><p>Your address is <code>https://your-username.github.io/my-portfolio/</code>. Capital letters in your username become lowercase in the address. Send the link to classmates or hand it in to your teacher, and you're finished.</p>
+            <div class="tip"><b>Want a shorter address?</b> Name a repository <code>your-username.github.io</code> and its address becomes <code>https://your-username.github.io/</code>. Each account can have only one site like this.</div></div></li>
+        </ol>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- Unit 5 -->
+  <section class="unit" id="u5"><div class="wrap">
+    <div class="uhead"><span class="no">Unit 5</span><h2>Update your site and fix common errors</h2></div>
+    <p class="intro">How to make changes after publishing, and where to look when something goes wrong.</p>
+    <div class="ugrid">
+      <div class="vcol"><div class="player"><video data-unit="5" controls preload="metadata" playsinline><track kind="captions" srclang="en" label="English" src="videos/Unit5_Update_and_Fix_Errors_subtitles.vtt"></video></div><div class="vmeta" data-meta="5"></div></div>
+      <div>
+        <ol class="steps">
+          <li><div><h3>Edit, then upload again</h3><p>Edit the file on your computer, then upload it with <span class="ui">Add file</span> → <span class="ui">Upload files</span>. A file with the same name replaces the old one. Write a message and click <span class="ui green">Commit changes</span>.</p>
+            <p>For small fixes, you can also open the file on GitHub and click the pencil icon in the top-right corner to edit it. When you're done, Commit changes as usual.</p></div></li>
+          <li><div><h3>Automatic republishing</h3><p>Every commit makes GitHub Pages republish your site automatically, with no settings to change. Wait a minute or two, then open your link. If it still looks old, press <kbd>Ctrl</kbd> + <kbd>F5</kbd> to force a refresh (Mac: <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>).</p></div></li>
+          <li><div><h3>Seeing a 404</h3><p>GitHub Pages can't find your home page. Check three things: is there an index.html, is the name all lowercase, and is it inside a subfolder?</p></div></li>
+          <li><div><h3>Broken images or missing styles</h3><p>Usually a path problem. Don't use paths that start with <code>C:\</code>. GitHub's servers are case-sensitive: <code>Photo.JPG</code> and <code>photo.jpg</code> are different files.</p></div></li>
+          <li><div><h3>View your history</h3><p>On your repository page, click the commit count above the file list (for example "3 Commits") to see every change. Click <span class="ui">&lt;&gt;</span> next to a version to browse all the files as they were at that point.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- Tools -->
+  <section class="tools" id="tools"><div class="wrap">
+    <h2>Upload and publishing tools</h2>
+    <p class="muted">Work out your address, check everything before uploading, and find the cause quickly when something breaks.</p>
+    <div class="tgrid">
+      <div class="card">
+        <h3>URL generator</h3>
+        <p class="sub">Enter your username and repository name to see your published address.</p>
+        <label class="f" for="inUser">GitHub username<input type="text" id="inUser" value="your-name" autocomplete="off" spellcheck="false"></label>
+        <label class="f" for="inRepo">Repository name<input type="text" id="inRepo" value="my-portfolio" autocomplete="off" spellcheck="false"></label>
+        <div class="urlout" id="urlOut" aria-live="polite"></div>
+        <div class="row"><button type="button" class="btn" id="copyUrl">Copy address</button><span class="small muted">The defaults are examples; replace them with your own.</span></div>
+        <ul class="msgs" id="urlMsgs"></ul>
+      </div>
+      <div class="card">
+        <h3>Pre-upload checklist</h3>
+        <p class="sub">Tick everything before you upload to avoid most errors. Your ticks are saved only in this browser on this device.</p>
+        <div class="progress" aria-hidden="true"><i id="ckBar"></i></div>
+        <ul class="checklist" id="checklist"></ul>
+        <div class="row"><span class="ready" id="ckMsg"></span><button type="button" class="btn" id="ckReset">Clear all</button></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>Troubleshooting</h3>
+      <p class="sub">Pick the problem you're seeing.</p>
+      <div class="symptoms" id="symptoms" role="group" aria-label="Problems"></div>
+      <div class="fix" id="fix" aria-live="polite"></div>
+    </div>
+  </div></section>
+
+  <!-- FAQ -->
+  <section class="tools" id="faq"><div class="wrap prose">
+    <h2>FAQ</h2>
+    <details class="faq" open><summary>Does GitHub Pages cost anything?</summary><div>It's free for public repositories. Using Pages with a private repository requires a paid plan.</div></details>
+    <details class="faq"><summary>I can't find Pages in Settings.</summary><div>First make sure you're in your own repository (the address is <code>github.com/your-username/repository-name</code>) and that the repository is Public. Only the owner can see Settings.</div></details>
+    <details class="faq"><summary>Is there a size limit?</summary><div>A published site can be up to 1 GB, with a soft bandwidth limit of about 100 GB per month, which a typical class project will never reach. Browser uploads are limited to 25 MB per file.</div></details>
+    <details class="faq"><summary>What can I publish?</summary><div>Portfolios, assignments and club pages all work well. GitHub doesn't allow Pages to be used to run an online shop or to collect sensitive data such as passwords or credit card numbers. Remember that everyone can see your site, so don't post personal information.</div></details>
+    <details class="faq"><summary>What if I use a site builder like Wix or Canva?</summary><div>GitHub Pages hosts static files: HTML, CSS, JavaScript and images. If your tool can export your work as HTML files, you can publish it; if it can't, it can't go on GitHub Pages.</div></details>
+    <details class="faq"><summary>Will my site show up on Google?</summary><div>Public sites may be indexed by search engines, but it takes time and isn't guaranteed. When handing in an assignment, sharing the link directly is the most reliable.</div></details>
+    <details class="faq"><summary>What should I learn next?</summary><div>Once you're comfortable, try GitHub Desktop (a visual desktop app) or git commands; they make editing and updating easier.</div></details>
+  </div></section>
+
+  <footer><div class="wrap">
+    <p>The video narration is a synthetic voice (Microsoft neural voice "Ava", US English). The account <code>your-name</code>, file contents and times shown in the videos are teaching placeholders; the interface is illustrative and may differ slightly after GitHub updates. Steps are based on GitHub's official documentation:</p>
+    <ul>
+      <li><a href="https://docs.github.com/en/pages/quickstart" target="_blank" rel="noopener">Quickstart for GitHub Pages</a></li>
+      <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" target="_blank" rel="noopener">GitHub Pages limits</a></li>
+      <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites" target="_blank" rel="noopener">Troubleshooting 404 errors for GitHub Pages sites</a></li>
+      <li><a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository" target="_blank" rel="noopener">Adding a file to a repository</a></li>
+    </ul>
+  </div></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const VIDEOS = {"1": {"mp4": "videos/Unit1_Meet_GitHub.mp4", "poster": "videos/Unit1_Meet_GitHub_cover.jpg", "vtt": "videos/Unit1_Meet_GitHub_subtitles.vtt", "len": "1:05", "cues": [[0.42, 4.22, "You've built a web page with HTML and CSS"], [4.24, 7.3, "but right now it only lives on your own computer."], [7.32, 10.15, "Even if you send the file path to a classmate"], [10.17, 13.93, "their computer can't find the file, so it won't open."], [13.95, 17.23, "GitHub is a place on the internet to store projects."], [17.25, 19.72, "Each project gets a repository."], [19.74, 24.74, "Think of it as a folder in the cloud that holds every file of your website."], [24.76, 27.8, "Each time you save your changes to the repository"], [27.82, 29.35, "that's called a commit."], [29.37, 32.67, "Every commit keeps a record of what changed and when."], [32.69, 34.06, "If something breaks"], [34.08, 37.23, "you can go back and look at an older version."], [37.25, 40.97, "GitHub also has a free feature called GitHub Pages."], [40.99, 45.27, "It turns the web page in your repository into a real web address."], [45.29, 46.9, "Share the link with anyone"], [46.92, 50.28, "and they can open it on a phone or a computer."], [50.3, 52.1, "Remember these three words:"], [52.12, 55.51, "repository, commit, and GitHub Pages."], [55.53, 56.95, "In the next unit"], [56.98, 58.39, "we'll sign up for an account"], [58.41, 60.91, "and create your first repository."]]}, "2": {"mp4": "videos/Unit2_Create_Account_and_Repository.mp4", "poster": "videos/Unit2_Create_Account_and_Repository_cover.jpg", "vtt": "videos/Unit2_Create_Account_and_Repository_subtitles.vtt", "len": "1:07", "cues": [[0.42, 4.18, "In this unit, you'll do two things: sign up for an account"], [4.2, 7.48, "and create a repository for your web page."], [7.5, 10.98, "Go to GitHub's sign-up page and enter your email"], [11.0, 13.28, "a password, and a username."], [13.3, 16.12, "Your username will appear in your website's address"], [16.14, 20.12, "so keep it short, lowercase, and easy to remember."], [20.14, 20.98, "Finally"], [21.0, 23.43, "check your inbox for the verification code"], [23.45, 25.48, "to finish signing up."], [25.5, 27.04, "After you sign in"], [27.06, 29.46, "click the plus button in the top-right corner"], [29.48, 31.92, "and choose New repository."], [31.94, 33.8, "For the repository name"], [33.82, 36.83, "type my-portfolio, all in lowercase"], [36.85, 40.12, "with a hyphen between the words and no spaces."], [40.14, 42.0, "Set the visibility to Public"], [42.02, 47.32, "because free accounts can only publish websites from public repositories."], [47.34, 49.85, "Then check Add a README file."], [49.88, 53.78, "Scroll down and click the green Create repository button."], [53.8, 55.71, "Your new repository opens"], [55.73, 58.46, "with a README file already inside."], [58.48, 60.45, "This is your project folder."], [60.47, 63.04, "Next, we'll add your web page files."]]}, "3": {"mp4": "videos/Unit3_Upload_Web_Files.mp4", "poster": "videos/Unit3_Upload_Web_Files_cover.jpg", "vtt": "videos/Unit3_Upload_Web_Files_subtitles.vtt", "len": "1:16", "cues": [[0.42, 1.58, "In this unit"], [1.6, 4.07, "you'll upload the web page files from your computer"], [4.09, 5.62, "to your repository"], [5.64, 7.78, "simply by dragging them."], [7.8, 9.78, "First, check your folder."], [9.8, 14.69, "Your home page must be named index.html, all in lowercase"], [14.71, 17.58, "and it must sit at the top level of the folder."], [17.6, 19.95, "Images should use relative paths"], [19.97, 23.39, "like images/photo.jpg"], [23.41, 26.7, "not a path that starts with your C drive."], [26.72, 28.67, "Go back to your repository page"], [28.69, 33.21, "click Add file above the file list, and choose Upload files."], [33.23, 36.0, "Open your portfolio folder on your computer"], [36.02, 39.21, "press Ctrl + A to select everything inside it"], [39.23, 41.88, "and drag it all into the upload box."], [41.9, 44.88, "Be careful: drag what's inside the folder"], [44.9, 46.66, "not the folder itself."], [46.68, 48.55, "If you drag the whole folder"], [48.58, 50.77, "your address gets an extra level"], [50.79, 54.12, "and GitHub Pages can't find your home page."], [54.14, 55.24, "Scroll down"], [55.26, 58.59, "write a short message such as Upload portfolio site"], [58.61, 61.3, "and click the green Commit changes button."], [61.33, 65.31, "Back in the file list, you'll see index.html"], [65.33, 68.32, "your style sheet, and the images folder"], [68.34, 69.83, "all at the top level."], [69.85, 72.39, "Next, we'll publish it as a website."]]}, "4": {"mp4": "videos/Unit4_Publish_with_GitHub_Pages.mp4", "poster": "videos/Unit4_Publish_with_GitHub_Pages_cover.jpg", "vtt": "videos/Unit4_Publish_with_GitHub_Pages_subtitles.vtt", "len": "1:15", "cues": [[0.42, 2.54, "Your files are on GitHub now"], [2.56, 6.11, "but people can only see the code, not the web page."], [6.13, 9.42, "In this unit, we'll use GitHub Pages"], [9.44, 11.32, "a free built-in feature"], [11.34, 14.68, "to turn it into a link anyone can open."], [14.7, 18.64, "Step one: open your repository, and click Settings"], [18.66, 22.08, "the tab with the gear icon on the far right."], [22.1, 24.9, "Step two: in the menu on the left"], [24.92, 27.68, "scroll down and click Pages."], [27.7, 30.73, "Step three: choose where to publish from."], [30.75, 33.24, "Set Source to Deploy from a branch."], [33.26, 36.25, "Branch starts as None, so change it to main."], [36.27, 39.51, "Keep the folder as root, and click Save."], [39.53, 42.49, "Step four: wait for it to publish."], [42.51, 44.5, "It usually takes a minute or two"], [44.52, 46.52, "and at most about ten minutes."], [46.54, 47.75, "Refresh the page"], [47.77, 50.28, "and when you see your site's address at the top"], [50.3, 51.76, "you're live!"], [51.78, 55.33, "Your address has three parts: your username first"], [55.35, 57.7, "then a middle part that never changes"], [57.72, 60.73, "and finally your repository name."], [60.75, 63.53, "Send the link to your classmates or your teacher."], [63.55, 66.38, "It opens on any phone or computer."], [66.4, 66.97, "Next"], [66.99, 70.76, "we'll learn how to update your site and fix common errors."]]}, "5": {"mp4": "videos/Unit5_Update_and_Fix_Errors.mp4", "poster": "videos/Unit5_Update_and_Fix_Errors_cover.jpg", "vtt": "videos/Unit5_Update_and_Fix_Errors_subtitles.vtt", "len": "1:42", "cues": [[0.42, 2.09, "Your site is live."], [2.11, 3.82, "But what if you want to change it?"], [3.84, 6.55, "And when something goes wrong, where do you look?"], [6.57, 8.83, "This unit covers both."], [8.85, 12.69, "Edit the file on your computer, then upload it the same way."], [12.71, 16.36, "A file with the same name replaces the old version."], [16.38, 18.78, "Add a short message and commit."], [18.8, 20.14, "For small fixes"], [20.16, 22.31, "you can also open the file on GitHub"], [22.33, 25.56, "and click the pencil icon to edit it there."], [25.58, 28.6, "Every commit republishes your site automatically"], [28.62, 30.67, "with no extra settings."], [30.69, 33.69, "Wait a minute or two, then open your link."], [33.71, 35.77, "If you still see the old version"], [35.79, 39.68, "press the shortcut on screen to force a refresh."], [39.7, 43.23, "If you open your link and see a 404 error"], [43.25, 45.89, "GitHub Pages can't find your home page."], [45.91, 50.44, "The three most common causes are: there's no index.html"], [50.46, 52.78, "the name has the wrong capital letters"], [52.8, 55.84, "or the home page is inside a subfolder."], [55.86, 59.61, "Rename it in lowercase, and move it to the top level."], [59.63, 62.94, "If an image shows on your computer but breaks online"], [62.96, 64.48, "it's usually the path."], [64.5, 67.51, "Don't use a path that starts with your C drive."], [67.53, 70.45, "Web servers also care about capital letters:"], [70.47, 75.5, "Photo.JPG and photo.jpg are different files."], [75.52, 78.18, "Make the path match the file name exactly"], [78.2, 80.45, "and the image appears."], [80.47, 82.76, "Every commit stays in your history."], [82.78, 84.02, "Open the list of commits"], [84.04, 86.76, "to see each version's message and time"], [86.78, 89.94, "and browse the files from any older version."], [89.96, 92.77, "If you break something, just change it back."], [92.79, 96.34, "Congratulations on finishing all five units!"], [96.36, 98.44, "Now share your link with everyone."]]}};
+(() => {
+  const $ = s => document.querySelector(s);
+  const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 1500); };
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+  /* Videos and narration text (shown below the video, off by default because the videos already have burned-in subtitles) */
+  let subsOn = store.get("gh101en.subs") === "1"; const subViews = [];
+  document.querySelectorAll("video[data-unit]").forEach(v => {
+    const d = VIDEOS[v.dataset.unit]; if (!d) return;
+    v.src = d.mp4; if (d.poster) v.poster = d.poster;
+    const sub = document.createElement("div"); sub.className = "subline"; sub.setAttribute("aria-hidden", "true");
+    v.closest(".player").after(sub);
+    const show = () => { if (!subsOn) { sub.hidden = true; return; } sub.hidden = false; const t = v.currentTime, c = (d.cues || []).find(c => t >= c[0] && t <= c[1]); sub.textContent = c ? c[2] : "\u00a0"; };
+    v.addEventListener("timeupdate", show); v.addEventListener("seeked", show); subViews.push(show); show();
+  });
+  document.querySelectorAll("[data-meta]").forEach(el => {
+    const d = VIDEOS[el.dataset.meta]; if (!d) return;
+    el.innerHTML = `<span>${d.len}</span><button type="button" class="subtog"></button>`;
+  });
+  const subLabel = () => document.querySelectorAll(".subtog").forEach(b => { b.textContent = subsOn ? "Hide narration text" : "Show narration text"; b.setAttribute("aria-pressed", subsOn); });
+  document.addEventListener("click", e => { if (!e.target.closest(".subtog")) return; subsOn = !subsOn; store.set("gh101en.subs", subsOn ? "1" : "0"); subLabel(); subViews.forEach(f => f()); });
+  subLabel();
+
+  /* Top bar: current unit */
+  const secs = [...document.querySelectorAll("section[id]")], links = [...document.querySelectorAll(".bar nav a")];
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+      links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+      const on = links.find(a => a.classList.contains("on")); if (on) { const nav = on.parentElement; nav.scrollLeft += on.getBoundingClientRect().left - nav.getBoundingClientRect().left - 8; }
+    }), { rootMargin: "-30% 0px -60% 0px" });
+    secs.forEach(s => io.observe(s));
+  }
+
+  /* URL generator */
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function urlCalc() {
+    const rawU = $("#inUser").value.trim(), rawR = $("#inRepo").value.trim(), msgs = [];
+    const u = rawU.toLowerCase(), r = rawR;
+    if (!rawU) msgs.push(["bad", "Please enter your username."]);
+    else {
+      if (!/^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/.test(rawU)) msgs.push(["bad", "GitHub usernames can only contain letters, numbers and -. They can't start or end with -, can't have two - in a row, and can be at most 39 characters."]);
+      if (rawU !== u) msgs.push(["info", "Capital letters in your username become lowercase in the address."]);
+    }
+    if (!rawR) msgs.push(["bad", "Please enter a repository name."]);
+    else {
+      if (/\s/.test(rawR)) msgs.push(["bad", "The repository name has spaces. GitHub replaces spaces with -, so it's best to use - from the start."]);
+      if (/[^\x00-\x7F]/.test(rawR)) msgs.push(["bad", "The repository name has non-English or full-width characters. Use only letters, numbers and -."]);
+      else if (/[^A-Za-z0-9._-]/.test(rawR.replace(/\s/g, ""))) msgs.push(["bad", "Repository names can only use letters, numbers, -, _ and ."]);
+      if (/[A-Z]/.test(rawR)) msgs.push(["info", "The repository name has capital letters. This part of the address keeps them as typed, so all lowercase is easier to get right."]);
+    }
+    const isUserSite = rawR && rawU && r.toLowerCase() === `${u}.github.io`;
+    let html;
+    if (isUserSite) { html = `https://<span class="u">${esc(u)}</span>.github.io/`; msgs.push(["ok", "This is your account's main site: the shortest address, and each account can have only one."]); }
+    else html = `https://<span class="u">${esc(u || "username")}</span>.github.io/<span class="r">${esc((r || "repository").replace(/\s+/g, "-"))}</span>/`;
+    if (!msgs.some(m => m[0] === "bad") && !isUserSite) msgs.push(["ok", "Looks good. Once it's published, your site will open at this address."]);
+    $("#urlOut").innerHTML = html;
+    $("#urlMsgs").innerHTML = msgs.map(([k, s]) => `<li class="${k}">${esc(s)}</li>`).join("");
+  }
+  ["#inUser", "#inRepo"].forEach(s => $(s).addEventListener("input", urlCalc)); urlCalc();
+  $("#copyUrl").addEventListener("click", async e => {
+    const text = $("#urlOut").textContent, b = e.currentTarget;
+    try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; b.classList.add("done"); setTimeout(() => { b.textContent = "Copy address"; b.classList.remove("done"); }, 1300); }
+    catch { const r = document.createRange(); r.selectNodeContents($("#urlOut")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected. Press Ctrl+C to copy"); }
+  });
+
+  /* Checklist */
+  const CK = [
+    ["Home page is named index.html", "All lowercase, not Index.html or index.htm"],
+    ["index.html is at the top level of the folder", "Not inside any subfolder"],
+    ["Images and CSS use relative paths", "For example images/photo.jpg and style.css, nothing starting with C:\\"],
+    ["Paths match file names exactly, including capitals", "Photo.JPG and photo.jpg are different files"],
+    ["File names have no spaces or non-English characters", "Use letters, numbers and -, for example about-me.html"],
+    ["Every file is under 25 MB", "Compress large photos first"],
+    ["The repository is Public", "On free accounts, Pages only works with public repositories"],
+    ["No personal information", "Anyone can see your site: no phone numbers, addresses or student IDs"],
+  ];
+  let ck = []; try { ck = JSON.parse(store.get("gh101en.check") || "[]"); } catch {}
+  $("#checklist").innerHTML = CK.map(([a, b], i) => `<li><label><input type="checkbox" id="ck${i}" ${ck[i] ? "checked" : ""}><span>${esc(a)}<small>${esc(b)}</small></span></label></li>`).join("");
+  function ckRender() {
+    const n = ck.filter(Boolean).length; $("#ckBar").style.width = (n / CK.length * 100) + "%";
+    $("#ckMsg").textContent = n === CK.length ? "All done. You're ready to upload!" : `${n} of ${CK.length} done`;
+    $("#ckMsg").style.color = n === CK.length ? "var(--teal)" : "var(--ink-2)";
+  }
+  $("#checklist").addEventListener("change", e => { const i = +e.target.id.slice(2); ck[i] = e.target.checked; store.set("gh101en.check", JSON.stringify(ck)); ckRender(); });
+  $("#ckReset").addEventListener("click", () => { ck = []; store.set("gh101en.check", "[]"); document.querySelectorAll("#checklist input").forEach(x => x.checked = false); ckRender(); });
+  ckRender();
+
+  /* Troubleshooting */
+  const FIX = [
+    ["My link shows a 404", "GitHub Pages can't find your home page", ["Make sure there's an index.html (all lowercase) at the top level of your repository.", "If your home page is in a subfolder (for example my-portfolio/index.html), move the files inside it to the top level, or re-upload the files from inside the folder.", "Check that Settings → Pages has Branch set to main and the folder set to / (root).", "If you just published or changed something, wait a few minutes and try again."]],
+    ["Images are broken", "The image path is wrong", ["Open index.html and find <img src=\"…\">.", "Change the path to a relative one, for example images/photo.jpg.", "Compare capital letters: the path must match the file name on GitHub exactly.", "Make sure the image was actually uploaded and is in the right folder."]],
+    ["My styles (CSS) don't apply", "The CSS path is wrong or the capitals don't match", ["Check the path in <link rel=\"stylesheet\" href=\"…\">.", "If style.css is in the same folder as index.html, href=\"style.css\" is all you need.", "File names must match exactly: Style.css and style.css are different."]],
+    ["I changed it but the page didn't", "It's still publishing, or your browser is showing an old cached copy", ["On the Actions tab, check that the latest pages build and deployment has finished.", "Press Ctrl+F5 to force a refresh (Mac: ⌘+Shift+R).", "Make sure you clicked Commit changes and the file list shows your new message."]],
+    ["I can't find the Pages option", "You're not in your own repository, or it's Private", ["Check that the address is github.com/your-username/repository-name.", "Only the owner can see Settings.", "On a free account, make the repository Public: Settings → General, Change visibility at the bottom."]],
+    ["Drag and drop doesn't work", "A browser or file limit", ["Click choose your files in the upload box instead.", "Upload at most 100 files at a time, each 25 MB or less.", "Try again in Chrome or Edge."]],
+  ];
+  let sym = 0;
+  function fixRender() {
+    $("#symptoms").innerHTML = FIX.map((f, i) => `<button type="button" data-i="${i}" aria-pressed="${i === sym}">${esc(f[0])}</button>`).join("");
+    const f = FIX[sym];
+    $("#fix").innerHTML = `<h4>Likely cause: ${esc(f[1])}</h4><ol>${f[2].map(s => `<li>${esc(s)}</li>`).join("")}</ol>`;
+  }
+  $("#symptoms").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { sym = +b.dataset.i; fixRender(); } });
+  fixRender();
+})();
+</script>
+
+</body>
+</html>

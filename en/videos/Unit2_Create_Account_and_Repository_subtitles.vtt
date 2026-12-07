@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:04.176
+In this unit, you'll do two things: sign up for an account
+
+00:00:04.196 --> 00:00:07.476
+and create a repository for your web page.
+
+00:00:07.496 --> 00:00:10.976
+Go to GitHub's sign-up page and enter your email
+
+00:00:10.996 --> 00:00:13.282
+a password, and a username.
+
+00:00:13.302 --> 00:00:16.124
+Your username will appear in your website's address
+
+00:00:16.144 --> 00:00:20.124
+so keep it short, lowercase, and easy to remember.
+
+00:00:20.144 --> 00:00:20.979
+Finally
+
+00:00:20.999 --> 00:00:23.426
+check your inbox for the verification code
+
+00:00:23.446 --> 00:00:25.476
+to finish signing up.
+
+00:00:25.496 --> 00:00:27.042
+After you sign in
+
+00:00:27.062 --> 00:00:29.463
+click the plus button in the top-right corner
+
+00:00:29.483 --> 00:00:31.921
+and choose New repository.
+
+00:00:31.941 --> 00:00:33.803
+For the repository name
+
+00:00:33.823 --> 00:00:36.829
+type my-portfolio, all in lowercase
+
+00:00:36.849 --> 00:00:40.121
+with a hyphen between the words and no spaces.
+
+00:00:40.141 --> 00:00:42.003
+Set the visibility to Public
+
+00:00:42.023 --> 00:00:47.318
+because free accounts can only publish websites from public repositories.
+
+00:00:47.338 --> 00:00:49.855
+Then check Add a README file.
+
+00:00:49.875 --> 00:00:53.779
+Scroll down and click the green Create repository button.
+
+00:00:53.799 --> 00:00:55.713
+Your new repository opens
+
+00:00:55.733 --> 00:00:58.463
+with a README file already inside.
+
+00:00:58.483 --> 00:01:00.450
+This is your project folder.
+
+00:01:00.470 --> 00:01:03.037
+Next, we'll add your web page files.

@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:01.584
+In this unit
+
+00:00:01.604 --> 00:00:04.071
+you'll upload the web page files from your computer
+
+00:00:04.091 --> 00:00:05.624
+to your repository
+
+00:00:05.644 --> 00:00:07.779
+simply by dragging them.
+
+00:00:07.799 --> 00:00:09.782
+First, check your folder.
+
+00:00:09.802 --> 00:00:14.689
+Your home page must be named index.html, all in lowercase
+
+00:00:14.709 --> 00:00:17.584
+and it must sit at the top level of the folder.
+
+00:00:17.604 --> 00:00:19.953
+Images should use relative paths
+
+00:00:19.973 --> 00:00:23.387
+like images/photo.jpg
+
+00:00:23.407 --> 00:00:26.700
+not a path that starts with your C drive.
+
+00:00:26.720 --> 00:00:28.674
+Go back to your repository page
+
+00:00:28.694 --> 00:00:33.211
+click Add file above the file list, and choose Upload files.
+
+00:00:33.231 --> 00:00:36.000
+Open your portfolio folder on your computer
+
+00:00:36.020 --> 00:00:39.211
+press Ctrl + A to select everything inside it
+
+00:00:39.231 --> 00:00:41.884
+and drag it all into the upload box.
+
+00:00:41.904 --> 00:00:44.884
+Be careful: drag what's inside the folder
+
+00:00:44.904 --> 00:00:46.661
+not the folder itself.
+
+00:00:46.681 --> 00:00:48.555
+If you drag the whole folder
+
+00:00:48.575 --> 00:00:50.766
+your address gets an extra level
+
+00:00:50.786 --> 00:00:54.118
+and GitHub Pages can't find your home page.
+
+00:00:54.138 --> 00:00:55.237
+Scroll down
+
+00:00:55.257 --> 00:00:58.592
+write a short message such as Upload portfolio site
+
+00:00:58.612 --> 00:01:01.305
+and click the green Commit changes button.
+
+00:01:01.325 --> 00:01:05.305
+Back in the file list, you'll see index.html
+
+00:01:05.325 --> 00:01:08.318
+your style sheet, and the images folder
+
+00:01:08.338 --> 00:01:09.832
+all at the top level.
+
+00:01:09.852 --> 00:01:12.392
+Next, we'll publish it as a website.
