@@ -36,42 +36,51 @@ Click the same three dots
 00:00:28.554 --> 00:00:32.137
 choose Delete directory, and commit again.
 
-00:00:32.157 --> 00:00:34.295
-To delete many files at once
+00:00:32.157 --> 00:00:35.900
+To delete many files at once, here is a simple way:
 
-00:00:34.315 --> 00:00:37.324
-press the period key on your repository page.
+00:00:35.920 --> 00:00:37.545
+delete the whole folder
 
-00:00:37.344 --> 00:00:39.271
-This opens the web editor.
+00:00:37.565 --> 00:00:40.113
+then upload the correct files again.
 
-00:00:39.291 --> 00:00:42.705
-Hold Control and click each file you want to remove
+00:00:40.133 --> 00:00:43.087
+First, open the folder, click the three dots
 
-00:00:42.725 --> 00:00:45.850
-then right-click and choose Delete Permanently.
+00:00:43.107 --> 00:00:46.008
+and choose Delete directory to remove it.
 
-00:00:45.870 --> 00:00:50.479
-Finally, open Source Control and click Commit and Push.
+00:00:46.028 --> 00:00:49.113
+Then click Add file, choose Upload files
 
-00:00:50.499 --> 00:00:54.255
+00:00:49.133 --> 00:00:51.455
+drag the correct folder from your computer
+
+00:00:51.475 --> 00:00:53.482
+and click Commit changes.
+
+00:00:53.502 --> 00:00:57.176
+Now the folder holds only the correct files.
+
+00:00:57.196 --> 00:01:00.953
 Deleting is also a commit, so if you delete the wrong thing
 
-00:00:54.275 --> 00:00:57.311
+00:01:00.973 --> 00:01:04.008
 you can find the old version in your commit history.
 
-00:00:57.331 --> 00:01:02.179
+00:01:04.028 --> 00:01:08.876
 One warning: never delete your home page, index.html.
 
-00:01:02.199 --> 00:01:06.295
+00:01:08.896 --> 00:01:12.992
 Without it, your site shows a 404 error.
 
-00:01:06.315 --> 00:01:07.584
+00:01:13.012 --> 00:01:14.282
 After you delete
 
-00:01:07.604 --> 00:01:10.955
+00:01:14.302 --> 00:01:17.653
 your site updates by itself in a minute or two.
 
-00:01:10.975 --> 00:01:14.582
+00:01:17.673 --> 00:01:21.279
 Congratulations, you've finished all six units!
 
