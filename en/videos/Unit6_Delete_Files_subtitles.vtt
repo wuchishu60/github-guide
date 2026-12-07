@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:03.916
+You uploaded the wrong file, or you don't need it anymore.
+
+00:00:03.936 --> 00:00:06.245
+How do you remove it from your repository?
+
+00:00:06.265 --> 00:00:09.282
+This unit shows three ways to delete.
+
+00:00:09.302 --> 00:00:11.613
+First, delete one file.
+
+00:00:11.633 --> 00:00:13.824
+Open the file from the file list
+
+00:00:13.844 --> 00:00:16.468
+click the three dots in the top-right corner
+
+00:00:16.488 --> 00:00:18.258
+and choose Delete file.
+
+00:00:18.278 --> 00:00:20.942
+Then click the green Commit changes button
+
+00:00:20.962 --> 00:00:23.032
+and the file is gone.
+
+00:00:23.052 --> 00:00:26.692
+To delete a whole folder, open that folder first.
+
+00:00:26.712 --> 00:00:28.534
+Click the same three dots
+
+00:00:28.554 --> 00:00:32.137
+choose Delete directory, and commit again.
+
+00:00:32.157 --> 00:00:34.295
+To delete many files at once
+
+00:00:34.315 --> 00:00:37.324
+press the period key on your repository page.
+
+00:00:37.344 --> 00:00:39.271
+This opens the web editor.
+
+00:00:39.291 --> 00:00:42.705
+Hold Control and click each file you want to remove
+
+00:00:42.725 --> 00:00:45.850
+then right-click and choose Delete Permanently.
+
+00:00:45.870 --> 00:00:50.479
+Finally, open Source Control and click Commit and Push.
+
+00:00:50.499 --> 00:00:54.255
+Deleting is also a commit, so if you delete the wrong thing
+
+00:00:54.275 --> 00:00:57.311
+you can find the old version in your commit history.
+
+00:00:57.331 --> 00:01:02.179
+One warning: never delete your home page, index.html.
+
+00:01:02.199 --> 00:01:06.295
+Without it, your site shows a 404 error.
+
+00:01:06.315 --> 00:01:07.584
+After you delete
+
+00:01:07.604 --> 00:01:10.955
+your site updates by itself in a minute or two.
+
+00:01:10.975 --> 00:01:14.582
+Congratulations, you've finished all six units!
+
